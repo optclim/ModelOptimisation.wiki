@@ -1,9 +1,9 @@
-tools/runAlgorithm.py is a python script that runs an optimisation or other algorithm-- it is controlled by a json file
-see Configurations/example.json or Configurations/example_dfols.json
+tools/runAlgorithm.py is a python script that runs an optimisation - it is controlled by a json file
+See wiki pages specific to the model of interest to you: UKESM, MITgcm, CESM are available on Archer2.
 
 Installation:
 
-1) Put the code somewhere convenient.
+1) Put the code somewhere convenient 
 2) Define in your environment OPTCLIMTOP where ever this is.
 3) Put $OPTCLIMTOP/OptClimVn2 and $OPTCLIMTOP/tools/optFunctions (and DFOLS and what ever else needed by your optimisation algorithm ) in your python search path.
 4) Add $OPTCLIMTOP/tools to your PATH.
