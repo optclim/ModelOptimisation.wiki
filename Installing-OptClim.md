@@ -1,6 +1,6 @@
 tools/runAlgorithm.py is a python script that runs an optimisation - it is controlled by a json file.
 
-See wiki pages specific to the model of interest to you: UKESM, MITgcm, CESM are available on Archer2.
+After installing OptCLim as below, see also the wiki pages specific to the model of interest to you: UKESM, MITgcm, CESM are available on Archer2.
 
 # Installation
 
