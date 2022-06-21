@@ -1,7 +1,7 @@
 tools/runAlgorithm.py is a python script that runs an optimisation - it is controlled by a json file
 See wiki pages specific to the model of interest to you: UKESM, MITgcm, CESM are available on Archer2.
 
-# Installation:
+# Installation
 
 1) Put the code somewhere convenient 
 2) Define in your environment OPTCLIMTOP where ever this is.
@@ -20,7 +20,7 @@ numpy
 + dfols (pip) pip install DFO-LS (See https://github.com/numericalalgorithmsgroup/dfols/)
 If you want to use pysot (which has not been tested) then you will need to install that too (see https://pypi.org/project/pySOT/)
 
-# Testing:
+# Testing
 run pytest in OptClimVn2 in OPTCLIMTOP. There are about 120 tests. One in test_Optimise may fail. If so run it again...
 
 To test runAlgorithm.py you need to do the following in ipython in OPTCLIMTOP:
@@ -35,7 +35,8 @@ tools contains some other potentially useful tools...
 
 OptClimVn2/config.py contains a lookup table for models.
 
-# Warning: This code is research quality and probably not really suitable for production. I am happy to collaborate with others to make it more useful.
+# Warning
+This code is research quality and probably not really suitable for production. I am happy to collaborate with others to make it more useful.
 All code is available on a GPLv3 license. See License.
 
 (This page's text  is taken from the README.md from the master branch.)
