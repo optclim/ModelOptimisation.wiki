@@ -23,8 +23,10 @@ The OptClim2 workflow does the following:
 5. Start each model, the model scripts including a “release command” for its array task, this being run on completion of the model. 
 For each cloning, a “base model” is replicated – one already tested and amended so it interfaces with OptClim as described below. 
 
+A glossary of terms used is in a separate wiki page.
+
 # Documentation specific to each supported model 
-A separate wiki page exists for each supported model.  An example case for each exists on Archer2.
+A separate wiki page exists for each supported model.  An example study for each exists on Archer2.
 
 # History of OptClim 
 
