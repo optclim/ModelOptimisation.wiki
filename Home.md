@@ -6,12 +6,12 @@ OptClim is a software framework to optimise parameters in models by comparing mo
 
 ![overview1JPG](https://user-images.githubusercontent.com/12187463/174880444-2b808fd5-4698-4cc7-b73b-f8d130295d14.JPG)
 OptClim runs require:
- - selection of a supported optimisation method, currently DFOLS is generally used in preference to the supported alternative of Gauss-Newton.
- - parameters, each with range of allowed values and default values (4 or 5 is typical)
- - the location of each parameter's location in the namelists of the model, to permit it to be edited. Currently this entails amendment to OptClim code.
-   There is also the concept of a "metaparameter" whereby one user-defined parameter can cause an array, or multiple other namelist parameters to be set.
- - observations (single numbers, such as global averaged outgoing shortwave radiation, for a climate model) Typically one more than the numbe rof parameters being optimised.
+ - the definition of parameters, each with range of allowed values and default values (4 or 5 is typical)
+ - the location of each parameter in the namelists of the model, to permit it to be edited. Currently this information has to be added to the OptClim code specific to the model. (It should be table-driven in future)
+   There is also the concept of a "metaparameter" whereby one user-defined parameter can cause an array, or multiple other dependent namelist parameters to be set.
+ - observations (single numbers, such as global averaged outgoing shortwave radiation, for a climate model) Typically one more than the number of parameters being optimised.
  - user-provided code to generate simulated observations from the model results
+- selection of a supported optimisation method, currently DFOLS is generally used in preference to the supported alternative of Gauss-Newton. This sets parameter values for the runs to be orchestrated by OpClim.
 
 These are all held in a JSON file used by the OptClim software.
 
@@ -22,6 +22,9 @@ The OptClim2 workflow does the following:
 4. Clone each model and modify their parameters 
 5. Start each model, the model scripts including a “release command” for its array task, this being run on completion of the model. 
 For each cloning, a “base model” is replicated – one already tested and amended so it interfaces with OptClim as described below. 
+
+# Documentation specific to each supported model 
+A separate wiki page exists for each supported model.  An example case for each exists on Archer2.
 
 # History of OptClim 
 
