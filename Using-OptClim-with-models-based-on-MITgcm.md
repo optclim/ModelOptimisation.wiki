@@ -16,8 +16,8 @@ In the example on Archer2 the study top directory is as given above, and within 
 - the runs are in subdirectories zd001,2......
 - results from each run are in zd???/observables.json 
 - the directory jobOutput has the SLURM output files:
--- prefix PP: files from the array of jobs that create the simulated observables
--- prefix RE: 2nd and subsequent run of the optimiser in a job that initiates the next set of runs.
+  - prefix PP: files from the array of jobs that create the simulated observables
+  - prefix RE: 2nd and subsequent run of the optimiser in a job that initiates the next set of runs.
 
 
 # Preparing a Study
