@@ -22,7 +22,14 @@ In the example on Archer2 the study top directory is as given above, and within 
 
 
 # Preparing a Study
-- Setup your OptClim environment (link to generic page)
+- Create a directory for all your OptClim work. 
+- In that, create a script including the PATH to the required python:
+```
+ # for OptClim:
+export OPTCLIMTOP=/where you cloned github/ModelOptimisation
+export PATH=/work/n02/shared/mjmn02/sw/conda/opt_1/bin/:$OPTCLIMTOP/tools:$PATH
+export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
+```
 - code the generation of simulated observables
    - the example study uses ModelOptimisation/ECCOv4/postRun/simobs_json_1.sh to simply extract data from STDOUT.0000. This permits testing of the system.
 - Set up the study directory an ddefining JSON file
@@ -48,7 +55,21 @@ else
     echo test complete_ok failed - not releasing the job to make simulated observations
 fi
 ```
- - If a MITgcm-based model chains multiple jobs for one model run then locate the above lines so they are only run on completion of the chain
+ - If a MITgcm-based model chains multiple jobs for one model then teh SLURM script is more complex (for the routine model runs) and so locate the above lines so they are only run on completion of the chain.  
+- Run the study
+  -- on the login node, after checking your environment is setup for both OptClim and MITgcm 
 
 # Notes for developers
 ## pytest
+After setting up the OPTCLIMTOP envoronment variable
+```
+cd $OPTCLIMTOP/ModelOptimisation
+pytest -s OptClimVn2/test_MITgcm.py
+```
+The option -s makes visible output from a few print statements.
+The intention is to test the relevant methods in MITgcm.py and its parent class ModelSimulation.
+This code is based on OptClim2 which had functions for the model HadCM3 that are not needed here.
+
+
+
+
