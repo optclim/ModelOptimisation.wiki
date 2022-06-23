@@ -39,7 +39,7 @@ export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
      - the parameters to be tuned 
      - the simulated observations and their targets
      - script that runs the calculation of simulated observables.
-- The code in MITgcm.py currently has all supported parameter names hardcoded. Changing that to include parameters might need support.
+- The code in MITgcm.py currently has all supported parameter names hardcoded. Changing that to include parameters might need support. See below.
 - Edit the slurm script that runs the model
    - After the srun, insert code to check that the model completed successfully and if so the insert a line that runs  a script called optclim_finished.
      - That script releases a held job that then calculates the simulated observables. It is generated and inserted in the run directory by OptClim.
@@ -66,15 +66,32 @@ runAlgorithm.py -v link_ecco1.json  > run.trace 2>&1 &
 
 # Notes for developers
 ## pytest
-After setting up the OPTCLIMTOP envoronment variable
+After setting up the OPTCLIMTOP environment variable
 ```
 cd $OPTCLIMTOP/ModelOptimisation
 pytest -s OptClimVn2/test_MITgcm.py
 ```
-The option -s makes visible output from a few print statements.
+The option -s makes visible output from print statements.
+
 The intention is to test the relevant methods in MITgcm.py and its parent class ModelSimulation.
 This code is based on OptClim2 which had functions for the model HadCM3 that are not needed here.
 
-
+## Adding namelist parameters
+```
+How to add a new parameter when a namelist needs to be changed. There are two cases:
+1) Simple: one variable in the framework matches to one namelist variable which has one value  
+  Then use simpleNameList(var_name) which does most of the work for you.
+    
+2) Complex: one variable in the framework matches to multiple values in the namelist. Either an array for a variable
+  or multiple variables.  
+   In that case you need to write a function which takes a variable with a single default value and the following arguments:
+      namelist (default False) which will return the namelist information, inverse (default False) which will query the 
+        input namelist information and return the frame variable value.  To create the namelist info use
+         _namedTupClass function which is inherited from ModelSimulation. 
+         You need to specify the var, namelist name and file.  These named tuples are keys into a dict which you 
+          use for the inverse function or need to create the dict for the forward function. See code below for 
+          examples. 
+  Then register the function with the registerMetaFn method. This method ties framework variable names to the function.
+```
 
 
