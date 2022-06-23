@@ -14,6 +14,7 @@ Each run is in its own directory under the study directory.
 In the example on Archer2 the study top directory is as given above, and within it:
 - the json defines the study, including the prefix zd for each run directory
 - the runs are in subdirectories zd001,2......
+ - The "base" model which is copied for each instance of a model run under optClim will include the usual SLURM script.
 - results from each run are in zd???/observables.json 
 - the directory jobOutput has the SLURM output files:
   - prefix PP: files from the array of jobs that create the simulated observables
@@ -21,11 +22,27 @@ In the example on Archer2 the study top directory is as given above, and within 
 
 
 # Preparing a Study
-## code the generation of simulated observables
+1. code the generation of simulated observables
+   - the example study uses ModelOptimisation/ECCOv4/postRun/simobs_json_1.sh to simply extract data from STDOUT.0000. This permits testing of the system.
+2. Copy/edit the JSON file (_link to generic documentation on this_) so that it defines
+   - the parameters to be tuned 
+   - the simulated observations and their targets
+   - script that runs the calculation of simulated observables.
+3. Edit the slurm script that runs the model
+   - After the srun, insert code to check that the model completed successfully and if so the insert a line that runs  a script called optclim_finished.
+     - That script releases a held job that then calculates the simulated observables. It is generated and inserted in the run directory by OptClim.
+   - The SLURM script with the added lines needs to be:
+        srun --distribution=block:block --hint=nomultithread ./mitgcmuv
 
-## Add to the slurm script that runs the model
-The "base" model which is copied for each instance of a model run under optClim will include the usual SLURM script.
-After the srun, insert code to check that the model completed successfully and if so the insert a line that causes the "postProcess" script to generate simulated observbles.
+        # check if job completed ok....
+        $OPTCLIMTOP/ECCOv4/complete_ok.sh 
+        retVal=$?
+ if [  $retVal -eq 0 ]; then
+	 bash ./optclim_finished   # releases the array job corresponding to this run.
+	else
+    echo test complete_ok is indeed ok
+fi
+
 
 # Notes for developers
 ## pytest
