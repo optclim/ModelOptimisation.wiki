@@ -39,7 +39,7 @@ export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
      - the parameters to be tuned 
      - the simulated observations and their targets
      - script that runs the calculation of simulated observables.
-- The code in MITgcm.py currently has all supported parameter names hardcoded. Changing that to include parameters might need support. See below.
+- The code in MITgcm.py currently has all supported parameter names hardcoded, so for first time a parameter is used in a study this code must be amended. See below for guidance.
 - Edit the slurm script that runs the model
    - After the srun, insert code to check that the model completed successfully and if so the insert a line that runs  a script called optclim_finished.
      - That script releases a held job that then calculates the simulated observables. It is generated and inserted in the run directory by OptClim.
