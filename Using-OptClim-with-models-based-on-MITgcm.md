@@ -32,6 +32,7 @@ In the example on Archer2 the study top directory is as given above, and within 
    - After the srun, insert code to check that the model completed successfully and if so the insert a line that runs  a script called optclim_finished.
      - That script releases a held job that then calculates the simulated observables. It is generated and inserted in the run directory by OptClim.
    - The SLURM script with the added lines needs to be:
+```
         srun --distribution=block:block --hint=nomultithread ./mitgcmuv
 
         # check if job completed ok....
@@ -42,7 +43,7 @@ In the example on Archer2 the study top directory is as given above, and within 
 	else
     echo test complete_ok is indeed ok
 fi
-
+```
 
 # Notes for developers
 ## pytest
