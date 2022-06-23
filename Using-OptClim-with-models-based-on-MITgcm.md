@@ -22,6 +22,7 @@ In the example on Archer2 the study top directory is as given above, and within 
 
 
 # Preparing a Study
+In one step you will need support.
 - Create a directory for all your OptClim work. 
 - In that, create a script including the PATH to the required python:
 ```
@@ -32,12 +33,13 @@ export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
 ```
 - code the generation of simulated observables
    - the example study uses ModelOptimisation/ECCOv4/postRun/simobs_json_1.sh to simply extract data from STDOUT.0000. This permits testing of the system.
-- Set up the study directory an ddefining JSON file
+- Set up the study directory an defining JSON file
    - make an empty top directory in which the study and all its runs will be held
    - Copy a  JSON file that defines a study into the study's new top directory (_link to generic documentation on this_) and edit it so that it defines
      - the parameters to be tuned 
      - the simulated observations and their targets
      - script that runs the calculation of simulated observables.
+- The code in MITgcm.py currently has all supported parameter names hardcoded. Changing that to include parameters might need support.
 - Edit the slurm script that runs the model
    - After the srun, insert code to check that the model completed successfully and if so the insert a line that runs  a script called optclim_finished.
      - That script releases a held job that then calculates the simulated observables. It is generated and inserted in the run directory by OptClim.
@@ -57,7 +59,10 @@ fi
 ```
  - If a MITgcm-based model chains multiple jobs for one model then teh SLURM script is more complex (for the routine model runs) and so locate the above lines so they are only run on completion of the chain.  
 - Run the study
-  -- on the login node, after checking your environment is setup for both OptClim and MITgcm 
+  -- on the login node, after checking your environment is setup for both OptClim and MITgcm, cd to the parent of the study directory
+```
+runAlgorithm.py -v link_ecco1.json  > run.trace 2>&1 &
+```
 
 # Notes for developers
 ## pytest
