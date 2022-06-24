@@ -13,7 +13,8 @@ OptClim runs require:
  - user-provided code to generate simulated observations from the model results
 - selection of a supported optimisation method, currently DFOLS is generally used in preference to the supported alternative of Gauss-Newton. This sets parameter values for the runs to be orchestrated by OpClim.
 
-These are all held in a JSON file used by the OptClim software.
+These are all held in a JSON file used by the OptClim software. A study is generated in the directory holding the json file.
+******
 
 The OptClim2 workflow does the following: 
 1. Run the optimiser script that assimilates all results to date and determines the next set of models to be run, with their corresponding parameter values. 
