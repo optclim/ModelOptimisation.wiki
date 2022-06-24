@@ -6,6 +6,7 @@ Welcome to the _OptClim2_ wiki!
 OptClim is a software framework to optimise parameters in models by comparing model results against observations. Models that include parametrised processes are commonplace. Among examples  in atmospheric modelling  are those representing  cloud processes – their formation and processes concerning both rain and reflection/radiation.   Parameters have ranges of possible values, and with OptClim these parameters can be tuned so models better represent past observations, and so can be projected forward with more confidence – e.g. to understand the impacts of the increasing CO2 concentrations on climate. 
 
 ![overview1JPG](https://user-images.githubusercontent.com/12187463/174880444-2b808fd5-4698-4cc7-b73b-f8d130295d14.JPG)
+
 OptClim runs require:
  - the definition of parameters, each with range of allowed values and default values (4 or 5 is typical)
  - the location of each parameter in the namelists of the model, to permit it to be edited. Currently this information has to be added to the OptClim code specific to the model. (It should be table-driven in future)
@@ -15,9 +16,23 @@ OptClim runs require:
 - selection of a supported optimisation method, currently DFOLS is generally used in preference to the supported alternative of Gauss-Newton. This sets parameter values for the runs to be orchestrated by OpClim.
 
 These are all held in a JSON file used by the OptClim software. A study is generated in the directory holding the json file.
-******
+The JSON file includes: 
+| JSON element | purpose |
+| ------ | ------ |
+| Name |  Name of the study (directory to be created in the directory of the json file)
+| baseRunID | This is a _prefix for the directory of a run, e.g. if yd, then runs are in yd001, yd002... |
+| runCode | the Archer2 budget code agains which jobs are accounted |
+| machineName | Must be "slurm" |
+| modelName | one of MITgcm, CESM, UKESM |
+| study.referenceModelDirectory | the model directory that is cloned (Note - not used for UKESM) |
+| optimise.dfols | settings for the dfols optimiser |
+| Parameters | define each parameter: range of values, initial value to be used by OptClim) |
+| postProcess | specify the code and added data used for generating simobs from model outputs |
+| targets | the target values of the simulated observations |
+| simulatedObservations | names and associated data for the simulated observations, to connect the outputs of the postProcess script to the optimiser |
 
-The OptClim2 workflow does the following: 
+
+The OptClim2 software provides the following: 
 1. Run the optimiser script that assimilates all results to date and determines the next set of models to be run, with their corresponding parameter values. 
 2. Queue an array of sequential jobs, one task for each of the models to be run.  These are in state “held” 
 3. Queue a job to await completion of all the array tasks, to run the optimiser script again.  
