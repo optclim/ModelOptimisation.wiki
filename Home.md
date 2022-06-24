@@ -1,6 +1,5 @@
-Welcome to the ModelOptimisation wiki!
 Welcome to the _OptClim2_ wiki!
-# This is a draft being written in June 2022 for the archer2 branch
+# This is a draft being written in June 2022 for the archer2 branch.
 
 # What is OptClim?
 OptClim is a software framework to optimise parameters in models by comparing model results against observations. Models that include parametrised processes are commonplace. Among examples  in atmospheric modelling  are those representing  cloud processes – their formation and processes concerning both rain and reflection/radiation.   Parameters have ranges of possible values, and with OptClim these parameters can be tuned so models better represent past observations, and so can be projected forward with more confidence – e.g. to understand the impacts of the increasing CO2 concentrations on climate. 
