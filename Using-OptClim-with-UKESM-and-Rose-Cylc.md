@@ -14,9 +14,30 @@ OptClim requires that a "base model" suite be cloned and modified, and in the ca
 Communication between Archer2 and PUMATEST is constrained by security setup, and so we use a prototype service called GeosMeta - a database to which both Archer2 and PUMATEST and read and write.  Reading is by polling the database. Detail on request.
 
 # The example case run on Archer2
-  This is in /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM/or7
-  - JSON file to set up the study. (In the example /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM/start_or7.json). In addition to the setting of parameters and simobs (same for all models, see the Home page)
+The input files for OptClim comprise:
+| element | function |
+| ----- | ----- |
+| top studies' directory in Archer2 | /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM |
+| JSON to define the study | start_or7.json |
+| base suite (run on PUMATEST) | held in GitHub, ModelOptimisation/Rose/roseSuites/base_um11atm |
+| suite to manage the cloning (run on PUMATEST) | a2-puma-gm_3 |
+
+The directories and files created by OptClim are
+| role | location |
+| ---- | -------- |
+| directory for the study | ./or7 | | 
+| directory to connect each model run to OptClim | or7/yd001,2... | includes links to the corresponding Cylc job directory and, generated from code clalde by the optimiser, in UKESM.py, the file runParams.json to hold the parameter values. These are read when the cloned suite starts so the modifications can be made |
+| Cylc directory for each model clone on Archer2 | /work/n02/n02/mjmn02/cylc_run/yj001_base_um11atm | | 
+| Cylc directory polling on PUMATEST for requests for clones |  /work/n02/n02/mjmn02/a2-puma-gm_3 | |
+| simobs for each run | yj00?/observations.json |
+
+Note that this example is really to test the OptClim framework, to see that new parameters are managed for the cloned jobs etc. The simobs are very artificial, in these cases not even being derived from model output, but just by applying a factor to each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value.
+
+
+
+
   - Rose/cylc suite to run optclim for the first time, then poll on PUMATEST to receive requests for clones of a model
     -- this includes, in    , the specification of:
+         
 
 # 
