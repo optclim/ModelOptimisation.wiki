@@ -42,9 +42,6 @@ For each cloning, a “base model” is replicated – one already tested and am
 
 A glossary of terms used is in a separate wiki page.
 
-# Documentation specific to each supported model 
-A separate wiki page exists for each supported model.  An example study for each exists on Archer2.
-
 # History of OptClim 
 
 The initial prototype of OptClim, termed OptClim1 was developed and used on the University of Edinburgh cluster Eddie in a collaboration between Prof. Simon Tett, Prof. Coralia Cartis and Dr Mike Mineter..... _links to papers_ (Any other names to include, Simon?)
@@ -53,5 +50,7 @@ OptClim2 was coded by Prof. Tett. This added functionality and reimplemented som
 
 This branch of GitHub was developed with support from eCSE to  port OptClim2 to Archer2 with extensions for the MITgcm, CESM2 and UKESM models.
 
+# Documentation specific to each supported model 
+A separate wiki page exists for each supported model.  An example study for each exists on Archer2.
 
  
