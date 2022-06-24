@@ -23,8 +23,8 @@ The input files for OptClim comprise:
 | suite to manage the cloning (run on PUMATEST) | a2-puma-gm_3 |
 
 The directories and files created by OptClim are
-| role | location |
-| ---- | -------- |
+| role | location | notes |
+| ---- | -------- | ----- |
 | directory for the study | ./or7 | | 
 | directory to connect each model run to OptClim | or7/yd001,2... | includes links to the corresponding Cylc job directory and, generated from code clalde by the optimiser, in UKESM.py, the file runParams.json to hold the parameter values. These are read when the cloned suite starts so the modifications can be made |
 | Cylc directory for each model clone on Archer2 | /work/n02/n02/mjmn02/cylc_run/yj001_base_um11atm | | 
