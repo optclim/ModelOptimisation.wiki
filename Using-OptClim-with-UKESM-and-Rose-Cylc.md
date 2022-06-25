@@ -13,6 +13,22 @@ OptClim requires that a "base model" suite be cloned and modified, and in the ca
 
 Communication between Archer2 and PUMATEST is constrained by security setup, and so we use a prototype service called GeosMeta - a database to which both Archer2 and PUMATEST and read and write.  Reading is by polling the database. Detail on request.
 
+A change in structure of OptClim2 is made for UKESM:
+```
+Run optimiser 
+   Define models’ parameters 
+       For each model 
+           Clone 
+           Modify  
+           Run 
+```
+ 
+
+When using Rose/Cylc when the run is invoked via Rose from PUMATEST, we achieved looser coupling, simply: 
+
+Run optimiser to define models’ parameter sets 
+Send requests to PUMATEST to clone and modify/run suites 
+
 # The example case run on Archer2
 The input files for OptClim comprise:
 | element | function |
