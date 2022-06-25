@@ -25,10 +25,10 @@ Run optimiser
  
 
 When using Rose/Cylc when the run is invoked via Rose from PUMATEST, we achieved looser coupling, simply: 
-
+```
 Run optimiser to define models’ parameter sets 
 Send requests to PUMATEST to clone and modify/run suites 
-
+```
 # The example case run on Archer2
 The input files for OptClim comprise:
 | element | function |
