@@ -61,4 +61,14 @@ A separate wiki page exists for each supported model.  An example study for each
 It is expected that first-time users will require some support and guidance - to help finalise their plans as well as with initial configuration.
 This is on a best-efforts basis, and can be requested via  a list called optclim_developers  in the email domain mlist.is.ed.ac.uk.
 
+# Extensions made to the code for Archer2
+
+| Module | Amendments |
+| -----  | ---------- |
+| runAlgorithm.py | added import of each new model's class - it imports all valid models; no other change |
+| UKESM.py | Class for UKESM; child of ModelOptimisation; saves parameters to the stub directory zd001 etc. |
+| MITgcm.py | Class for models using MITgcm |
+| CESM.py | CLass for CESM2 |
+| config.py | Specific functions for SLURM |
+
  
