@@ -1,5 +1,3 @@
-tools/runAlgorithm.py is a python script that runs an optimisation - it is controlled by a json file.
-
 After installing OptCLim as below, see also the wiki pages specific to the model of interest to you: UKESM, MITgcm, CESM are available on Archer2.
 
 # Installation
@@ -8,6 +6,7 @@ After installing OptCLim as below, see also the wiki pages specific to the model
 2) Define in your environment OPTCLIMTOP where ever this is.
 3) Put $OPTCLIMTOP/OptClimVn2 and $OPTCLIMTOP/tools/optFunctions (and DFOLS and what ever else needed by your optimisation algorithm ) in your python search path.
 4) Add $OPTCLIMTOP/tools to your PATH.
+5) UKESM has additional requirements, see that wiki page please.
 
 Works at python 3.8.  *May* work at python 3.7+. Needs dicts that are ordered.
 You also need the following modules (generally available from conda-forge but could be installed via pip)
@@ -20,6 +19,9 @@ numpy
 
 + dfols (pip) pip install DFO-LS (See https://github.com/numericalalgorithmsgroup/dfols/)
 If you want to use pysot (which has not been tested) then you will need to install that too (see https://pypi.org/project/pySOT/)
+
+# to run OptClim
+tools/runAlgorithm.py is a python script that runs an optimisation - it is controlled by a JSON file.
 
 # Testing
 run pytest in OptClimVn2 in OPTCLIMTOP. There are about 120 tests. One in test_Optimise may fail. If so run it again...
