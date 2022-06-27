@@ -57,11 +57,36 @@ Note that this example is really to test the OptClim framework, to see that new 
 
    
 ##  Outline of the base job
-   ### optclim_prerun - runs on Archer2
+This is cloned for each run and comprises a standard UKESM suite (atmos only run) with the following amendments.
+### suite.rc - defines variables for the suite
+This is also replcated for each model, and has two tempalte fields:
+| wwww | name of the study |
+| yyyy | model name in OptClim (e.g. zd001) |
+These fields are replaced by the script that clones this base job.
+
+The definitions in the base job config file, added due to OptCLim, are the following:
+
+| variable | purpose | value |
+| -------- | ------- | ----- |
+| OPT_SOURCE_SHARE | location of the preexisting executables | '/work/n02/n02/mjmn02/cylc-run/u-cl132/share/' |
+| OPT_STUDY_PARENT | top directory on Archer2 in which the study and all subdirectories for models are created | /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM'|
+| OPTCLIM_STUDY_DIR | directory in which the study will be created | '/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM/wwww' |
+| OPTCLIM_STUDY | template field for them study name | 'wwww' |
+| OPTCLIM_RUNDIR | run directory | '/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM/wwww/yyyy' |
+| OPTCLIM_RUN | run name | 'yyyy' |
+
+### Cylc scheduling graph
+This is the sequence of tasks run from Cylc for the
 ```
-copy bin files that copmrise the prexisting executables
-run the script 
-   ### optclim_postrun task - runs on Archer2 
+optclim_prerun => recon => atmos => optclim_postrun 
+```
+
+### optclim_prerun - runs on Archer2
+```
+copy bin files that comprise the prexisting executables
+run the script to amend parameters
+```
+### optclim_postrun task - runs on Archer2 
 ```
 Runs the script optclim_finished which releases the held array job for this run.
 Set up a link to the location of the model output
