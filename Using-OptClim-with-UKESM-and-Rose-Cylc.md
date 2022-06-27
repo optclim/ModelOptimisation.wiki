@@ -8,7 +8,7 @@ OptClim requires that a "base model" suite be cloned and modified, and in the ca
    - Cloning and running of a suite has to be done on PUMATEST, using Rose commands.
    - Cloning and running is invoked after the optimisation algorithm on Archer2 has identified which runs with which parameters are wanted
    - We chose to modify the clone on Archer2, to amend parameter values, and so the cloned suite has a "prerun" task in its workflow that applies the parameter modifications to the suite. This task also copies in prebuilt model executable(s).
-   - For each model being run, as in all current OptCLim2A cases, OptClim sets up a corresponding (usually serial) batch job - this generates the simulated observables after the run has completed, and is part of the job synchronisation
+   - For each model being run, as in all current OptCLim2A cases, OptClim sets up a corresponding (usually serial) batch job - this generates the simulated observables after the run has completed, and is part of the job synchronisation leading to the next run of the optimser.
    - the base suite includes a post-run task that releases this serial job when the model itself has completed.
 
 Communication between Archer2 and PUMATEST is constrained by security setup, and so we use a prototype service called GeosMeta - a database to which both Archer2 and PUMATEST and read and write.  Reading is by polling the database. Detail on request.
