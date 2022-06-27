@@ -107,6 +107,9 @@ python setup.py install
 
 # Adding parameters
 At present to add a new parameter entails:
-1. amending UKESM.py
-2. amend ModelOptimisation2 and then reinstall the ModelOptimisation2  - noting at this point you would need your own python environment.
+1. adding the parameter, its range and default value (that typically used), and initial value for OptClim to the study's JSON file
+2. amending the UKESM.py
+3. amend ModelOptimisation2 and then reinstall the ModelOptimisation2  - noting at this point you would need your own python environment.
+(Yes, this needs to be streamlined.... sorry, time has not allowed.)
+
 
