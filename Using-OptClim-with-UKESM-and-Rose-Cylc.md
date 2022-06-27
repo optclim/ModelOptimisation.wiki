@@ -11,7 +11,7 @@ OptClim requires that a "base model" suite be cloned and modified, and in the ca
    - For each model being run, as in all current OptCLim2A cases, OptClim sets up a corresponding (usually serial) batch job - this generates the simulated observables after the run has completed, and is part of the job synchronisation leading to the next run of the optimser.
    - the base suite includes a post-run task that releases this serial job when the model itself has completed.
 
-Communication between Archer2 and PUMATEST is constrained by security setup, and so we use a prototype service called GeosMeta - a database to which both Archer2 and PUMATEST and read and write.  Reading is by polling the database. Detail on request.
+Communication between Archer2 and PUMATEST is constrained by security setup, and so we use a prototype service called GeosMeta - a database to which both Archer2 and PUMATEST and read and write.  Reading is by polling the database. [Further Detail](https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM)
 
 A change in structure of OptClim2 is made for UKESM:
 ```
