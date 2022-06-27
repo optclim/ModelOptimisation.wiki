@@ -47,7 +47,11 @@ The initial prototype of OptClim, termed OptClim1 was developed and used on the 
 
 OptClim2 was coded by Prof. Tett. This added functionality and reimplemented some of the bash scripts of OptClim1 in Python. 
 
-This branch of GitHub was developed with support from eCSE to  port OptClim2 to Archer2 with extensions for the MITgcm, CESM2 and UKESM models.
+The Archer2 branch of GitHub was developed with support from eCSE to  port OptClim2 to Archer2 with extensions for the MITgcm, CESM2 and UKESM models.
+
+For guidance on installation see https://github.com/optclim/ModelOptimisation/wiki/Installing-OptClim
+
+
 
 # Documentation specific to each supported model 
 A separate wiki page exists for each supported model.  An example study for each exists on Archer2.
