@@ -14,14 +14,14 @@ OptClim runs require:
  - user-provided code to generate simulated observations from the model results
 - selection of a supported optimisation method, currently DFOLS is generally used in preference to the supported alternative of Gauss-Newton. This sets parameter values for the runs to be orchestrated by OpClim.
 
-These are all held in a JSON file used by the OptClim software. A study is generated in the directory holding the json file.
+These are all held in a JSON file used by the OptClim software. A study - the workflow and model instances set up by OptCim -  is generated in the directory holding the JSON file.
 The JSON file includes: 
 | JSON element | purpose |
 | ------ | ------ |
-| Name |  Name of the study (directory to be created in the directory of the json file)
+| Name |  Name of the study (directory to be created in the directory of the JSON file)
 | baseRunID | This is a _prefix for the directory of a run, e.g. if yd, then runs are in yd001, yd002... |
 | runCode | the Archer2 budget code agains which jobs are accounted |
-| machineName | Must be "slurm" |
+| machineName | Must be "slurm" for Archer2 |
 | modelName | one of MITgcm, CESM, UKESM |
 | study.referenceModelDirectory | the model directory that is cloned (Note - not used for UKESM) |
 | optimise.dfols | settings for the dfols optimiser |
@@ -51,5 +51,9 @@ This branch of GitHub was developed with support from eCSE to  port OptClim2 to 
 
 # Documentation specific to each supported model 
 A separate wiki page exists for each supported model.  An example study for each exists on Archer2.
+
+# Support
+It is expected that first-time users will require some support and guidance - to help finalise their plans as well as with initial configuration.
+This is on a best-efforts basis, and can be requested via  a list called optclim_developers  in the email domain mlist.is.ed.ac.uk.
 
  
