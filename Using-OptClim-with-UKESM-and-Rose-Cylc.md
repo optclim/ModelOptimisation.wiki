@@ -59,12 +59,12 @@ Note that this example is really to test the OptClim framework, to see that new 
 ##  Outline of the base job
 This is cloned for each run and comprises a standard UKESM suite (atmos only run) with the following amendments.
 ### suite.rc - defines variables for the suite
-This is also replcated for each model, and has two tempalte fields:
+This is also replcated for each model, and has two template fields:
 | wwww | name of the study |
 | yyyy | model name in OptClim (e.g. zd001) |
 These fields are replaced by the script that clones this base job.
 
-The definitions in the base job config file, added due to OptCLim, are the following:
+The definitions in the base job config file, added due to OptClim, are the following:
 
 | variable | purpose | value |
 | -------- | ------- | ----- |
@@ -76,7 +76,7 @@ The definitions in the base job config file, added due to OptCLim, are the follo
 | OPTCLIM_RUN | run name | 'yyyy' |
 
 ### Cylc scheduling graph
-This is the sequence of tasks run from Cylc for the
+This is the sequence of tasks run from Cylc for each model:
 ```
 optclim_prerun => recon => atmos => optclim_postrun 
 ```
@@ -90,8 +90,10 @@ run the script to amend parameters
 ```
 Runs the script optclim_finished which releases the held array job for this run.
 Set up a link to the location of the model output
-Update the file "state"
+Update the file "state" so "finished"
 ``` 
+
+The main purpose of the state file is to allow recignition of hte models that need to be cloned and run.
 
 # Additional installations for using UKESM in OptClim
 ## on Archer2
