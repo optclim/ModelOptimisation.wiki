@@ -56,11 +56,20 @@ The directories and files created by OptClim are
 Note that this example is really to test the OptClim framework, to see that new parameters are managed for the cloned jobs etc. The simobs are very artificial, in these cases not even being derived from model output, but just by applying a factor to each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value.
 
    
-# Outline of the base job
-   # optclim_prerun
-   # optclim_postrun task
+##  Outline of the base job
+   ### optclim_prerun - runs on Archer2
+```
+copy bin files that copmrise the prexisting executables
+run the script 
+   ### optclim_postrun task - runs on Archer2 
 ```
 Runs the script optclim_finished which releases the held array job for this run.
 Set up a link to the location of the model output
 Update the file "state"
 ``` 
+
+# Additional installations for using UKESM in OptClim
+## Currently users need to register to use GeosMeta
+This is a workaround, hopefully just until new PUMA is available
+## scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_1/bin
+If users wanted their own, then the guidance on the installation page should be followed, and then 
