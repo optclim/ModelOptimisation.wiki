@@ -94,7 +94,19 @@ Update the file "state"
 ``` 
 
 # Additional installations for using UKESM in OptClim
-## Currently users need to register to use GeosMeta
-This is a workaround, hopefully just until new PUMA is available
-## scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_1/bin
-If users wanted their own, then the guidance on the installation page should be followed, and then 
+## on Archer2
+ - Currently users need to register to use GeosMeta. This is a workaround, hopefully just until new PUMA is available
+ -  scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_1/bin 
+ - BUT If users wanted their own, then the guidance on the installation page should be followed, and then (on archer2)
+    - download repository ModelOptimisation2 an din its top directory
+ ```
+python setup.py install
+```
+## On PUMATEST
+ - 
+
+# Adding parameters
+At present to add a new parameter entails:
+1. amending UKESM.py
+2. amend ModelOptimisation2 and then reinstall the ModelOptimisation2  - nopting at this point you would need your own python environment.
+
