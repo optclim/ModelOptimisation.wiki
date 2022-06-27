@@ -103,10 +103,10 @@ Update the file "state"
 python setup.py install
 ```
 ## On PUMATEST
- - 
+ - Install the archer2 branch of this repository, but only the directory tree under 
 
 # Adding parameters
 At present to add a new parameter entails:
 1. amending UKESM.py
-2. amend ModelOptimisation2 and then reinstall the ModelOptimisation2  - nopting at this point you would need your own python environment.
+2. amend ModelOptimisation2 and then reinstall the ModelOptimisation2  - noting at this point you would need your own python environment.
 
