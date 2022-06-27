@@ -7,8 +7,6 @@ OptClim is a software framework to that uses a cyclic workflow optimise paramete
 
 Models that include parametrised processes are commonplace. Among examples  in atmospheric modelling  are those representing  cloud processes – their formation and processes concerning both rain and reflection/radiation.   Parameters have ranges of possible values, and with OptClim these parameters can be tuned so models better represent past observations, and so can be projected forward with more confidence – e.g. to understand the impacts of the increasing CO2 concentrations on climate. 
 
-![overview1JPG](https://user-images.githubusercontent.com/12187463/174880444-2b808fd5-4698-4cc7-b73b-f8d130295d14.JPG)
-
 OptClim runs require:
  - the definition of parameters, each with range of allowed values and default values (4 or 5 is typical)
  - the location of each parameter in the namelists of the model, to permit it to be edited. Currently this information has to be added to the OptClim code specific to the model. (It should be table-driven in future)
