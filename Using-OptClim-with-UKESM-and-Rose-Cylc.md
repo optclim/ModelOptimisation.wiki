@@ -114,8 +114,6 @@ There is duplication that should be removed in further development startopt and 
 - sets up the new study's JSON file by editing the template.
 - runs python runAlgorithm.py, the OptCLim top script that identifies clones to be made
 - Runs a utility to find models that have yet to be cloned, as defined in runAlgorithm
-- Enters in GeosMeta the requests for these models to be cloned (sending a message in effect)
-- changes he state of the requested models (in the RUNDIR) to QUEUED.
 
 ### sendreq task - runs on Archer2
 - sets up OptClim and GeosMeta client environments
@@ -199,7 +197,16 @@ cd a2-puma-gm_3
 rose suite-run
 ```
 
-- see rose graphical interface: this does not show the model suites.
+- the rose graphical interface opens: this does not show the model suites, just the outer loop
+- wait for a few minutes (5 or so) and then check on pumatest ~/roses and in this case three new rose suites will be created.
+- cd into any of them and " rose suite-gcontrol" opens the suite for that model (option "control -> pollall" forces an update of the suite's state in the GUI.
+- On Archer2, "squeue -u $USER -l" shows jobs in the queue:
+  -- with prefix RE, the array of jobs corresponding to each run.
+  -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
+- the model completes quickly so is not always caught by the squeue
+
+- to stop, 
+ 
 Note the cylc workflow polls, with a quite slow cycle, so do not expect realtime updates.
 
 
