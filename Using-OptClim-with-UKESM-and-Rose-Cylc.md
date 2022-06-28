@@ -51,7 +51,7 @@ The directories and files created by OptClim are
 | file to hold a new clones parameter values | yd00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
 | Cylc directory for each model clone on Archer2 | /work/n02/n02/mjmn02/cylc_run/yj001_base_um11atm | | 
 | Cylc directory polling on PUMATEST for requests for clones |  /work/n02/n02/mjmn02/a2-puma-gm_3 | |
-| simobs for each run | yj00?/observations.json |
+| simobs for each run | yj00?/observations.json | |
 
 Note that this example is really to test the OptClim framework, to see that new parameters are managed for the cloned jobs etc. The simobs are very artificial, in these cases not even being derived from model output, but just by applying a factor to each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value. 
 
@@ -59,14 +59,35 @@ Note that this example is really to test the OptClim framework, to see that new 
 All these tasks - and probably this entire suite - will be removed/replaced when PUMATEST is replaced by PUMA@ARCHER2.
 It is these that use GeosMeta as described on [wiki page.](https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM)
 ### Environment set for the suite in rose.config 
+
 | Name | Purpose |
 | OPT_JSON_TEMPLATE |On Archer2  - the JSON to be used for the study, but with "XSTUDYNAMEX" text where the study name would be. Makes for easy reuse of a JSON file. |
 | OPT_STUDY_PARENT | the directory in which a new study is to be created and run |
 | OPT_GET_RUNS | the utility on Archer2 that finds runs in the state requiring cloning  (those defined by the runAlgorithm) |
-cat 
+
+```
+CYLC_VERSION='7.8.7'
+ROSE_VERSION='2019.01.3'
+HPC_ACCOUNT='n02-optclim'
+HPC_HOST='login.archer2.ac.uk'
+HPC_USER='mjmn02'
+GEOSM_SETUP_A2='/work/n02/shared/mjmn02/geosmeta/GeosMetaClient_python/clientpy3/clientEnv.sh'
+GEOSM_SETUP_PUMA='/home/mjm/dev/GeosMetaClient_python/clientpy3/clientEnv.sh'
+OPT_SETUP_A2='/home/n02/n02/mjmn02/setup_optclim2.sh'
+OPT_PUMA_BIN='/home/mjm/dev/ModelOptimisation/Rose/onPUMA'
+OPT_GET_RUNS='/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose/checkruns/bin/getOptClimRun.py'
+OPT_SEND_RUNS='/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose/geosm/gmopt_clone_request.py'
+OPT_PUMA_RECV_AND_CLONE='/home/mjm/dev/ModelOptimisation/Rose/geosm/gmopt_accept_req.py'
+OPT_JSON_TEMPLATE='/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM/ex1_ukesm_dfols.json'
+OPT_EXEDIR_SUITE='u-cl132'
+OPT_BASE_SUITE='base_um11atm'
+OPT_STUDY_PARENT='/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM'
+OPT_STUDY_DIR='/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM/or7'
+OPTCLIM_STUDY='or7'
+```
 
 ###Schedule of tasks
-- Runs task startopt to begin OptCLim
+- Runs task startopt to begin OptClim on Archer2
 - Loops periodically to 
    -- get requests for clones from Archer2
    -- clone the base job
