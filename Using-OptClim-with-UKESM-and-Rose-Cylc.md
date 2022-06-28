@@ -1,6 +1,6 @@
 # Overview
 This page presumes familiarity with UKESM.
-It describes how OptClim2A was linked to an exemplar UKESM model, illustrating a pattern suited to other Rose/Cylc models.
+It describes how OptClim2 was linked to an exemplar UKESM model, illustrating a pattern suited to other Rose/Cylc models.
 
 UKESM climate models are defined by and run using Rose/Cylc suites on PUMATEST. The rose/cylc servers are hosted on PUMATEST.
 
@@ -164,25 +164,44 @@ Set up a link to the location of the model output
 Update the file "state" so "finished"
 ``` 
 
-The main purpose of the state file is to allow recignition of hte models that need to be cloned and run.
+The main purpose of the state file is to allow recognition of hte models that need to be cloned and run.
 
 # Additional installations for using UKESM in OptClim
+## to use GeosMeta
+ This is a workaround, hopefully just until new PUMA is available.
+ - register to use GeosMeta, requesting support from 
+ - install and configure the GeosMeta client on both archer2 and PUMATEST
+
 ## on Archer2
- - Currently users need to register to use GeosMeta. This is a workaround, hopefully just until new PUMA is available
- -  scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_1/bin 
- - BUT If users wanted their own, then the guidance on the installation page should be followed, and then (on archer2)
-    - download repository ModelOptimisation2 an din its top directory
+  -  scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_1/bin 
+ - BUT If users wanted their own, then the guidance on the installation page should be followed, and then (on archer2) also  download repository ModelOptimisation2 and in its top directory
  ```
 python setup.py install
 ```
 ## On PUMATEST
- - Install the archer2 branch of this repository, but only the directory tree under 
+ - Install the archer2 branch of this repository, but only the directory tree under ModelOptimisation/Rose is used on PUMATEST.
+ - install and configure the GeosMeta client -
 
 # Adding parameters
 At present to add a new parameter entails:
 1. adding the parameter, its range and default value (that typically used), and initial value for OptClim to the study's JSON file
 2. amending the UKESM.py
 3. amend ModelOptimisation2 and then reinstall the ModelOptimisation2  - noting at this point you would need your own python environment.
-(Yes, this needs to be streamlined.... sorry, time has not allowed.)
+
+# Starting a run.
+
+- check Gesometa is running (test script to be provided)
+- Setup suites as described above
+
+Rose suites are held in the ~/roses directory on PUMATEST.
+```
+cd a2-puma-gm_3
+rose suite-run
+```
+
+- see rose graphical interface: this does not show the model suites.
+Note the cylc workflow polls, with a quite slow cycle, so do not expect realtime updates.
+
+
 
 
