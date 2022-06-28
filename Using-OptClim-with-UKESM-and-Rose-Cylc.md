@@ -1,6 +1,6 @@
 # Overview
-This page presumes familiarity with UKESM.
-It describes how OptClim2 was linked to an exemplar UKESM model, illustrating a pattern suited to other Rose/Cylc models.
+This page presumes familiarity with UKESM. ([Tutorial from NCAS](https://ncas-cms.github.io/um-training/useful-information.html))
+It describes how OptClim2 was linked to an exemplar UKESM model, illustrating a pattern suited to other Rose/Cylc models. 
 
 UKESM climate models are defined by and run using Rose/Cylc suites on PUMATEST. The rose/cylc servers are hosted on PUMATEST.
 
