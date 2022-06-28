@@ -58,12 +58,19 @@ Note that this example is really to test the OptClim framework, to see that new 
 ## Outline of the outer Rose-Cylc workflow that causes the cloning - runs on  PUMATEST
 All these tasks - and probably this entire suite - will be removed/replaced when PUMATEST is replaced by PUMA@ARCHER2.
 It is these that use GeosMeta as described on [wiki page.](https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM)
+
 ### Environment set for the suite in rose.config 
 
 | Name | Purpose |
-| OPT_JSON_TEMPLATE |On Archer2  - the JSON to be used for the study, but with "XSTUDYNAMEX" text where the study name would be. Makes for easy reuse of a JSON file. |
+| ---- | ------  |
+| OPT_JSON_TEMPLATE | On Archer2  - the JSON to be used for the study, but with "XSTUDYNAMEX" text where the study name would be. Makes for easy reuse of a JSON file. |
 | OPT_STUDY_PARENT | the directory in which a new study is to be created and run |
 | OPT_GET_RUNS | the utility on Archer2 that finds runs in the state requiring cloning  (those defined by the runAlgorithm) |
+| OPT_EXEDIR_SUITE | the suite from which executables are copied in cloned jobs. |
+
+The user will:
+- amend the paths to their own working directories. (/home.... are on PUMATEST)
+- set their study directory and name
 
 ```
 CYLC_VERSION='7.8.7'
