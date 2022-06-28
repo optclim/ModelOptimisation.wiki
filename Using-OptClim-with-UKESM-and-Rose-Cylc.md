@@ -246,7 +246,8 @@ cd a2-puma-gm_3
 rose suite-run
 ```
 
-- the rose graphical interface opens: this does not show the model suites, just the outer loop. (File->"open another suite" is an easy way to see the suites for your models; "Control-> poll all " updates the gui for the tasks in a suite)
+- the rose graphical interface opens: this does not show the model suites, just the outer loop. (File->"open another suite" is an easy way to see the suites for your models; "Control-> poll all " updates to give the state of the tasks in a suite)
+- On PUMATEST, "cylc gscan & " shows all current suites.
 - On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
   -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
   -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
