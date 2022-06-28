@@ -35,13 +35,13 @@ LOOP until converge or stop
    Use job dependencies to wait for completion of all model runs
 ```
 # The example case run on Archer2
-The input files for OptClim comprise:
+The input/setup files for OptClim comprise:
 | element | function |
 | ----- | ----- |
-| top studies' directory in Archer2 | /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM |
+| top studies' directory in Archer2 | /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM  |
 | JSON to define the study | start_or7.json |
 | base suite (run on PUMATEST) | held in GitHub, ModelOptimisation/Rose/roseSuites/base_um11atm |
-| suite to manage the cloning (run on PUMATEST) | a2-puma-gm_3 |
+| "outer loop"   - suite to manage the cloning (run on PUMATEST) | a2-puma-gm_3 |
 
 The directories and files created by OptClim are
 | role | location | notes |
@@ -55,7 +55,50 @@ The directories and files created by OptClim are
 
 Note that this example is really to test the OptClim framework, to see that new parameters are managed for the cloned jobs etc. The simobs are very artificial, in these cases not even being derived from model output, but just by applying a factor to each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value. 
 
-   
+## Outline of the outer Rose-Cylc workflow that causes the cloning - runs on  PUMATEST
+All these tasks - and probably this entire suite - will be removed/replaced when PUMATEST is replaced by PUMA@ARCHER2.
+It is these that use GeosMeta as described on [wiki page.](https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM)
+### Environment set for the suite in rose.config 
+| Name | Purpose |
+| OPT_JSON_TEMPLATE |On Archer2  - the JSON to be used for the study, but with "XSTUDYNAMEX" text where the study name would be. Makes for easy reuse of a JSON file. |
+| OPT_STUDY_PARENT | the directory in which a new study is to be created and run |
+| OPT_GET_RUNS | the utility on Archer2 that finds runs in the state requiring cloning  (those defined by the runAlgorithm) |
+cat 
+
+###Schedule of tasks
+- Runs task startopt to begin OptCLim
+- Loops periodically to 
+   -- get requests for clones from Archer2
+   -- clone the base job
+```
+    [[dependencies]]
+        [[[R1]]]
+             graph = startopt
+        [[[PT30M]]]
+             graph = sendreq[-PT30M] => getreq => sendreq 
+```
+
+There is duplication that should be removed in further development startopt and sendreq tasks.
+
+ 
+### Startup task, startopt - runs on Archer2
+- sets up OptClim and GeosMeta client environments
+- sets up the new study's JSON file by editing the template.
+- runs python runAlgorithm.py, the OptCLim top script that identifies clones to be made
+- Runs a utility to find models that have yet to be cloned, as defined in runAlgorithm
+- Enters in GeosMeta the requests for these models to be cloned (sending a message in effect)
+- changes he state of the requested models (in the RUNDIR) to QUEUED.
+
+### sendreq task - runs on Archer2
+- sets up OptClim and GeosMeta client environments
+- Runs a utility to find models that have yet to be cloned, as defined in runAlgorithm
+- Enters in GeosMeta the requests for these models to be cloned (sending a message in effect)
+- changes he state of the requested models (in the RUNDIR) to QUEUED.
+
+### getreq task - runs on PUMATEST
+ - receives requests from GeosMeta (changing their status in GeosMeta to avoid repetition)
+ - runs a script to clone 
+  
 ##  Outline of the base job
 This is cloned for each run and comprises a standard UKESM suite (atmos only run) with the following amendments.
 ### suite.rc - defines variables for the suite
