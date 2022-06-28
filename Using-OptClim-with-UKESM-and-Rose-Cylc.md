@@ -159,7 +159,7 @@ run the script to amend parameters
 ```
 Runs the script optclim_finished which releases the held array job for this run.
 Set up a link to the location of the model output
-Update the file "state" so "finished"
+Update the file "state" to "finished"
 ``` 
 
 The main purpose of the state file is to allow recognition of hte models that need to be cloned and run.
@@ -188,26 +188,35 @@ At present to add a new parameter entails:
 
 # Starting a run.
 
-- check Gesometa is running (test script to be provided)
+- check Gesometa is running (_cd )
 - Setup suites as described above
+- Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
 
-Rose suites are held in the ~/roses directory on PUMATEST.
+Rose suites are held in the ~/roses directory on PUMATEST. To run this test  example:
 ```
 cd a2-puma-gm_3
 rose suite-run
 ```
 
-- the rose graphical interface opens: this does not show the model suites, just the outer loop
-- wait for a few minutes (5 or so) and then check on pumatest ~/roses and in this case three new rose suites will be created.
-- cd into any of them and " rose suite-gcontrol" opens the suite for that model (option "control -> pollall" forces an update of the suite's state in the GUI.
-- On Archer2, "squeue -u $USER -l" shows jobs in the queue:
-  -- with prefix RE, the array of jobs corresponding to each run.
+- the rose graphical interface opens: this does not show the model suites, just the outer loop. (File->"open another suite" is an easy way to see the suites for your models; "Control-> poll all " updates the gui for the tasks in a suite)
+- On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
+  -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
   -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
-- the model completes quickly so is not always caught by the squeue
-
-- to stop, 
+- the model completes quickly so is not always caught by the squeue, but here is an example:
+```
+             JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
+           1928671    serial    REor9   mjmn02  PENDING       0:00     20:00      1 (Dependency)
+     1928669_[1-3]    serial    PPor9   mjmn02  PENDING       0:00     20:00      1 (JobHeldUser)
+           1928782    serial a2-puma-   mjmn02  RUNNING       0:03     20:00      1 dvn01
+           1928775  standard ym002_ba   mjmn02 COMPLETI       0:35     20:00      1 nid003416
+           1928780  standard ym001_ba   mjmn02  RUNNING       0:10     20:00      1 nid005090
+           1928776  standard ym003_ba   mjmn02  RUNNING       0:15     20:00      1 nid003688
+```
+- wait for a few minutes (5 or so) and then check on pumatest ~/roses and in this case three new rose suites will be created.
+- to stop a study, on PUMATEST "cylc stop suitename"
  
-Note the cylc workflow polls, with a quite slow cycle, so do not expect realtime updates.
+Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
+
 
 
 
