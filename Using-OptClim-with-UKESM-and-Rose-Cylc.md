@@ -266,7 +266,15 @@ rose suite-run
  
 Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
 
-
+# Notes for developers
+  # pytest
+After setting up the OPTCLIMTOP environment variable
+```
+cd $OPTCLIMTOP/ModelOptimisation
+pytest -s OptClimVn2/test_UKESM.py
+The option -s makes visible output from print statements.
+```
+The intention is to test the relevant methods in UKESM.py and its parent class ModelSimulation. This code is based on OptClim2 which had functions for the model HadCM3 that are not needed here.
 
 
 
