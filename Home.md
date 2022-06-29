@@ -1,4 +1,4 @@
-Welcome to the _OptClim2_ wiki!    This is a draft being written in June 2022 for the archer2 branch.
+Welcome to the _OptClim2_ wiki!    This was written in June 2022 for the archer2 branch.
 
 # What is OptClim?
 OptClim is a software framework to that uses a cyclic workflow optimise parameters in models by generating configurations (parameter sets) of models, running them and then comparing model results against observations.
