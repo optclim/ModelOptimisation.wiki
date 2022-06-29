@@ -104,7 +104,8 @@ exa1> diff xa003/my_cylc_link/ATMOSCNTL xa004/my_cylc_link/ATMOSCNTL
 
 ## Outline of the outer Rose-Cylc workflow that causes the cloning - runs on  PUMATEST
 All these tasks - and probably this entire suite - will be removed/replaced when PUMATEST is replaced by PUMA@ARCHER2.
-It is these that use GeosMeta as described on [wiki page.](https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM)
+The use of GeosMeta is described on [wiki page.](https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM)
+Here the setup of this outer loop, that polls for clone requests and fulfils them, is described.
 
 ### Environment set for the suite in rose.config 
 
