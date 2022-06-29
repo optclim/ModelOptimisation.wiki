@@ -16,8 +16,9 @@ OptClim runs require the researcher to set:
   - user-provided code is needed to generate simulated observations from the model results
 -  optimisation method
    - selection of a supported optimisation method, currently DFOLS is generally used in preference to the supported alternative of Gauss-Newton. This sets parameter values for the runs to be orchestrated by OptClim. (To be documented/linked: guidance on use of DFOLS)
+- names and filepaths needed by OptClim - e.g. where to generate/find files.
 
-These are all held in a JSON file used by the OptClim software. A study - the workflow and model instances set up by OptCim -  is generated in the directory holding the JSON file.
+These specifications are all held in a JSON file used by the OptClim software. A study - the workflow and model instances set up by OptCim -  is generated in the directory holding the JSON file.
 The JSON file includes: 
 | JSON element | purpose |
 | ------ | ------ |
@@ -50,11 +51,9 @@ The initial prototype of OptClim, termed OptClim1 was developed and used on the 
 
 OptClim2 was coded by Prof. Tett. This added functionality and reimplemented some of the bash scripts of OptClim1 in Python. 
 
-The Archer2 branch of GitHub was developed with support from eCSE to  port OptClim2 to Archer2  with minimum amendments to code and with extensions for the MITgcm, CESM2 and UKESM models.
+The Archer2 branch of GitHub was developed with support from eCSE to port OptClim2 to Archer2  with minimum redevelopment of code and with extensions for the MITgcm, CESM2 and UKESM models.
 
 For guidance on installation see https://github.com/optclim/ModelOptimisation/wiki/Installing-OptClim
-
-
 
 # Documentation specific to each supported model 
 A separate wiki page exists for each supported model.  An example study for each exists on Archer2.
@@ -68,9 +67,9 @@ This is on a best-efforts basis, and can be requested via  a list called optclim
 | Module | Amendments |
 | -----  | ---------- |
 | runAlgorithm.py | added import of each new model's class - it imports all valid models; no other change |
-| UKESM.py | Class for UKESM; child of ModelOptimisation; saves parameters to the stub directory zd001 etc. |
+| UKESM.py | Class for UKESM |
 | MITgcm.py | Class for models using MITgcm |
-| CESM.py | CLass for CESM2 |
+| CESM.py | Class for CESM2 |
 | config.py | Specific functions for SLURM |
 
  
