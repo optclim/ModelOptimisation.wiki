@@ -23,16 +23,16 @@ The JSON file includes:
 | JSON element | purpose |
 | ------ | ------ |
 | Name |  Name of the study (directory to be created in the directory of the JSON file)
-| baseRunID | This is a _prefix for the directory of a run, e.g. if yd, then runs are in yd001, yd002... |
+| baseRunID | This is a _prefix for the directory of a run, e.g. if yd, then runs are in directories of form studyDir/yd001, yd002... These directories hold data needed to connect OptClim to each run, in particular for the generation of simulated observables |
 | runCode | the Archer2 budget code agains which jobs are accounted |
 | machineName | Must be "slurm" for Archer2 |
 | modelName | one of MITgcm, CESM, UKESM |
 | study.referenceModelDirectory | the model directory that is cloned (Note - not used for UKESM) |
 | optimise.dfols | settings for the dfols optimiser |
 | Parameters | define each parameter: range of values, initial value to be used by OptClim) |
-| postProcess | specify the code and added data used for generating simobs from model outputs |
+| postProcess | specify the code used for generating simobs from model outputs |
 | targets | the target values of the simulated observations |
-| simulatedObservations | names and associated data for the simulated observations, to connect the outputs of the postProcess script to the optimiser |
+| simulatedObservations | names and associated data for the simulated observations |
 
 
 The OptClim2 software provides the following: 
