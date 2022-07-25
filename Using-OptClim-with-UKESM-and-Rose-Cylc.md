@@ -237,7 +237,7 @@ At present to add a new parameter entails:
 
 # Starting a run.
 
-- check Gesometa is running (_cd )
+- check GeosMeta is running (To be documented: run the client test suite. Currently GeosMeta is not automatically available - proper hosting is being set up )
 - Setup suites as described above
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
 
