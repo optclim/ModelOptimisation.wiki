@@ -155,8 +155,6 @@ OPTCLIM_STUDY='exa'
              graph = sendreq[-PT30M] => getreq => sendreq 
 ```
 
-There is duplication that should be removed in further development startopt and sendreq tasks.
-
  
 ### Startup task, startopt - runs on Archer2
 - sets up OptClim and GeosMeta client environments
