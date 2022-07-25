@@ -159,7 +159,7 @@ OPTCLIM_STUDY='exa'
 ### Startup task, startopt - runs on Archer2
 - sets up OptClim and GeosMeta client environments
 - sets up the new study's JSON file by editing the template.
-- runs python runAlgorithm.py, the OptCLim top script that identifies clones to be made
+- runs python runAlgorithm.py, the OptClim top script that identifies clones to be made
 - Runs a utility to find models that have yet to be cloned, as defined in runAlgorithm
 
 ### sendreq task - runs on Archer2
@@ -175,9 +175,11 @@ OPTCLIM_STUDY='exa'
 ##  Outline of the base job
 This is cloned for each run and comprises a standard UKESM suite (atmos only run) with the following amendments.
 ### suite.rc - defines variables for the suite
-This is also replcated for each model, and has two template fields:
+This is also replicated for each model, and has two template fields (to be avoided in near future with rose options to override env variables, --define-suite):
+
 | wwww | name of the study |
 | yyyy | model name in OptClim (e.g. zd001) |
+
 These fields are replaced by the script that clones this base job.
 
 The definitions in the base job config file, added due to OptClim, are the following:
@@ -209,7 +211,7 @@ Set up a link to the location of the model output
 Update the file "state" to "finished"
 ``` 
 
-The main purpose of the state file is to allow recognition of hte models that need to be cloned and run.
+The main purpose of the state file is to allow recognition of the models that need to be cloned and run.
 
 # Additional installations for using UKESM in OptClim
 ## to use GeosMeta
