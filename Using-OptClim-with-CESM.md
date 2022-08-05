@@ -1,22 +1,24 @@
-Using OptClim with CESM - preliminary write-up to be further developed.
+Using OptClim2 with CESM - preliminary write-up to be further developed.
 
-Relevant to using CESM with OptClim are:
+The background for using CESM with OptClim2 is as follows:
 1. OptClim class CESM.py
 - manages the cloning and settign of parameter values
 - sets up the execution of the model
 
 2. Internal workflow in CESM, https://esmci.github.io/cime/versions/ufs_release_v1.0/html/users_guide/workflows.html
-    - We have a non-standard workflow, that includes a postrun task specific to OptClim, to allow the OptCLim workflow to run.
-The base model - that used to make clones - is created from a script including that distinctive workflow definition.
+    - This is expressed as SLURM dependencies, with serial or parallel jobs 
+    - We have a non-standard workflow, that includes a postrun task specific to OptClim.
+
+3. The base model - that used to make clones - is created from a script including that distinctive workflow's name.
 ${CIMEROOT}/scripts/create_newcase --case CASENAME --compset F2000climo --res f19_f19_mg17  \
                  --workflow optclim1 --walltime 00:20:00 --project ACCOUNT --queue=short
 
-3. Cloning the base case to make a new case is simple - a CIME command, included in an OptClim script for CESM that manages the setting of parameter values.
-   - CESM uses namelists, but rather than editing these directly CESM provides  a file into which modifi9cations can eb written
+3. Cloning the base case to make a new case is simple - a CIME command included in an OptClim script for CESM that manages the setting of parameter values. It avoids the need to rebuild the model.
+4 CESM uses namelists, but rather than editing these directly CESM provides  a file into which modifi9cations can eb written
 
-4. The user sets up an OptClim study by defining parameter values, simobs etc as is always needed but other than specifying that CESM is the model to run, there is no added action, so long as the base case is set up as noted above.
+The user sets up an OptClim study by defining parameter values, simobs etc as is always needed but other than specifying that CESM is the model to run, there is no added action, so long as the base case is set up as noted above.
 
-An example is on Archer2
+An example is on ARCHER2
 Directories/files in porting and in initial test:
 
 | directory/file | purpose |
