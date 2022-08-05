@@ -14,7 +14,8 @@ ${CIMEROOT}/scripts/create_newcase --case CASENAME --compset F2000climo --res f1
                  --workflow optclim1 --walltime 00:20:00 --project ACCOUNT --queue=short
 
 3. Cloning the base case to make a new case is simple - a CIME command included in an OptClim script for CESM that manages the setting of parameter values. It avoids the need to rebuild the model.
-4 CESM uses namelists, but rather than editing these directly CESM provides  a file into which modifi9cations can eb written
+
+4. CESM uses namelists, but rather than editing these directly CESM provides  a file into which modifi9cations can eb written
 
 The user sets up an OptClim study by defining parameter values, simobs etc as is always needed but other than specifying that CESM is the model to run, there is no added action, so long as the base case is set up as noted above.
 
