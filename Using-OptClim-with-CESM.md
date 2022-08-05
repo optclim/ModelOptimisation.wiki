@@ -20,9 +20,10 @@ An example is on Archer2
 Directories/files in porting and in initial test:
 
 | directory/file | purpose |
-| -- | -- |
-​| /work/n02/shared/mjmn02/cesm/cases/Wa2 | workflow example with F2000 case and with added task suited to postRun processing |
+| -------------- | ------- |
+​| /work/n02/shared/mjmn02/cesm/cases/Wa2 | workflow example with F2000 case  |
 | /work/n02/shared/mjmn02/OptClim/optclim3/base/CESM/base1 | BASE_CASE: Recreation of above, built not run,.This is the initial base case for testing.  This should not be a clone. When clone to make eg. zd001 then subdirectory IN THIS base1 directory hold the run data. |
 
+More to document here.
 
 
