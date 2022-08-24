@@ -221,23 +221,25 @@ The main purpose of the state file is to allow recognition of the models that ne
 
 ## on Archer2
   -  scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_1/bin 
- - BUT If users wanted their own, then the guidance on the installation page should be followed, and then (on archer2) also  download repository ModelOptimisation2 and in its top directory
+ - BUT If users wanted their own, then the guidance on the installation page should be followed, and then (on archer2) also  download repository ModelOptimisation2 and in its top directory.  This is used in OptClim2 for the editing of UKESM parameters, explained further below.
  ```
 python setup.py install
 ```
+However, note that if instead of install, the "develop" command is used then, according to https://python-packaging-tutorial.readthedocs.io/en/latest/setup_py.html, new parameters can be added to the python module without reinstalling.
+
 ## On PUMATEST
  - Install the archer2 branch of this repository, but only the directory tree under ModelOptimisation/Rose is used on PUMATEST.
- - install and configure the GeosMeta client -
+ - install and configure the GeosMeta client - requires help related to security of the service.
 
-# Adding parameters
-At present to add a new parameter entails:
-1. adding the parameter, its range and default value (that typically used), and initial value for OptClim to the study's JSON file
-2. amending the UKESM.py
-3. amend ModelOptimisation2 and then reinstall the ModelOptimisation2  - noting at this point you would need your own python environment.
+# Adding parameters for use by OptClim
+At present this entails setting up your own python environment so you can make amendments for the parameters you are using by:
+1. adding to the study's JSON file: for each parameter, its range and default value (that typically used), and initial value for OptClim 
+2. amending the UKESM.py in $OPTCLIMTOP/OptClimVn2/UKESM.py - the OptClim2 code that manages parameter definitions, and also....
+3. amending ModelOptimisation2/UKESM.py (different file to the one just above! This is the new way to manage parameters used for UKESM).
 
 # Starting a run.
 
-- check GeosMeta is running (To be documented: run the client test suite. Currently GeosMeta is not automatically available - proper hosting is being set up )
+- check GeosMeta is running (To be documented: run a test. Currently GeosMeta is not automatically available - proper hosting is being set up )
 - Setup suites as described above
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
 
@@ -275,7 +277,7 @@ cd $OPTCLIMTOP/ModelOptimisation
 pytest -s OptClimVn2/test_UKESM.py
 The option -s makes visible output from print statements.
 ```
-The intention is to test the relevant methods in UKESM.py and its parent class ModelSimulation. This code is based on OptClim2 which had functions for the model HadCM3 that are not needed here.
+This runs tests of the relevant methods in UKESM.py and its parent class ModelSimulation. (This code is based on OptClim2 which had functions for the model HadCM3 that are not needed here.)
 
 
 
