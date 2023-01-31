@@ -49,7 +49,7 @@ A glossary of terms used is in a separate wiki page.
 
 The initial prototype of OptClim, termed OptClim1 was developed and used on the University of Edinburgh cluster Eddie in a collaboration between Prof. Simon Tett, Prof. Coralia Cartis and Dr Mike Mineter.
 
-OptClim2 was coded by Prof. Tett. This release had added functionality and reimplemented some of the bash scripts of OptClim1 to use more Python. 
+OptClim2 was coded by Prof. Tett. This release modified some functionality and reimplemented some of the bash scripts of OptClim1 to use more Python. 
 
 The Archer2 branch of GitHub was developed with support from eCSE to port OptClim2 to Archer2  with minimum amendments to code.
 The changes made were to add:
