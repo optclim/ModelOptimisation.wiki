@@ -47,11 +47,15 @@ A glossary of terms used is in a separate wiki page.
 
 # History of OptClim 
 
-The initial prototype of OptClim, termed OptClim1 was developed and used on the University of Edinburgh cluster Eddie in a collaboration between Prof. Simon Tett, Prof. Coralia Cartis and Dr Mike Mineter..... _links to papers_ (Any other names to include, Simon?)
+The initial prototype of OptClim, termed OptClim1 was developed and used on the University of Edinburgh cluster Eddie in a collaboration between Prof. Simon Tett, Prof. Coralia Cartis and Dr Mike Mineter.
 
-OptClim2 was coded by Prof. Tett. This added functionality and reimplemented some of the bash scripts of OptClim1 in Python. 
+OptClim2 was coded by Prof. Tett. This release had added functionality and reimplemented some of the bash scripts of OptClim1 to use more Python. 
 
-The Archer2 branch of GitHub was developed with support from eCSE to port OptClim2 to Archer2  with minimum redevelopment of code and with extensions for the MITgcm, CESM2 and UKESM models.
+The Archer2 branch of GitHub was developed with support from eCSE to port OptClim2 to Archer2  with minimum amendments to code.
+The changes made were to add:
+1. Using Slurm in job management, and
+2. Extensions to support the MITgcm, CESM2 and UKESM models.
+
 
 For guidance on installation see https://github.com/optclim/ModelOptimisation/wiki/Installing-OptClim
 
