@@ -34,7 +34,7 @@ LOOP until converge or stop
    Send requests to PUMATEST to clone and run suites 
    Use job dependencies to wait for completion of all model runs
 ```
-# The example case run on Archer2
+# The example case run on ARCHER2
 The input/setup files for OptClim comprise:
 | element | function |
 | ----- | ----- |
@@ -270,6 +270,16 @@ rose suite-run
 Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
 
 # Notes for developers
+  # set up environment
+```
+export OPTCLIMTOP=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation
+export PATH=/work/n02/shared/mjmn02/sw/conda/opt_1/bin/:$OPTCLIMTOP/tools:$PATH
+
+export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
+
+export OPT_ROSE=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose
+export OPT_UKESM=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM
+```
   # pytest
 After setting up the OPTCLIMTOP environment variable
 ```
@@ -278,6 +288,8 @@ pytest -s OptClimVn2/test_UKESM.py
 The option -s makes visible output from print statements.
 ```
 This runs tests of the relevant methods in UKESM.py and its parent class ModelSimulation. (This code is based on OptClim2 which had functions for the model HadCM3 that are not needed here.)
-
-
+It tests the ability to:
+- write parameters into the interface directory, and 
+- to write the status file.
+It uses files in ModelOptimisation/UKESM/input_pytest
 
