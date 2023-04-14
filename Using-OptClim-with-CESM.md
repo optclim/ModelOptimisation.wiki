@@ -27,7 +27,7 @@ Directories/files in porting and in initial test:
 ​| /work/n02/shared/mjmn02/cesm/cases/Wa2 | workflow example with F2000 case  |
 | /work/n02/shared/mjmn02/OptClim/optclim3/base/CESM/base1 | BASE_CASE: Recreation of above, built not run,.This is the initial base case for testing.  This should not be a clone. When clone to make eg. zd001 then subdirectory IN THIS base1 directory hold the run data. |
 
-The file "lite_setup_for_cesm" just adds teh minimum envioronment definitions:
+The file "lite_setup_for_cesm" just adds the minimum environment definitions:
 
 ```
 
@@ -38,4 +38,77 @@ The file "lite_setup_for_cesm" just adds teh minimum envioronment definitions:
 
 ```
 
+# Adding a new workflow with an associated task:
+ - config_workflow: establishes a new CIOME workflow, inserting a postrun taks between the model completing and archiving
+ - template_a2.postjob: causes a script optclim_finished to run in a serial job, and this script was created by optclim in the OPtclim interface directory, to release the corresponding array job.
+
+```
+ln03@ machines> diff config_workflow.xml config_workflow.original_xml 
+53,88d52
+<  <workflow_jobs id="optclim1">
+<     <!-- order matters, with no-batch jobs will be run in the order listed here -->
+<    <job name="case.run">
+<       <template>template.case.run</template>
+<       <prereq>$BUILD_COMPLETE and not $TEST</prereq>
+<     </job>
+<     <job name="case.test">
+<       <template>template.case.test</template>
+<       <prereq>$BUILD_COMPLETE and $TEST</prereq>
+<     </job>
+< 
+<     <job name="case.a2_postjob">
+<       <template>template.a2_postjob</template>
+<       <dependency>case.run or case.test</dependency>
+<       <prereq>1</prereq>
+<       <runtime_parameters>
+<         <task_count>1</task_count>
+<         <tasks_per_node>1</tasks_per_node>
+<         <walltime>0:20:00</walltime>
+<       </runtime_parameters>
+<     </job>
+< 
+<     <job name="case.a2_archive">
+<      <!-- If DOUT_S is true and case.run (or case.test) exits successfully then run st_archive-->
+<       <template>template.st_archive</template>
+<       <dependency>case.a2_postjob</dependency>
+<       <prereq>$DOUT_S</prereq>
+<       <runtime_parameters>
+<         <task_count>1</task_count>
+<         <tasks_per_node>1</tasks_per_node>
+<         <walltime>0:20:00</walltime>
+<       </runtime_parameters>
+<     </job>
+< 
+<   </workflow_jobs>
+< 
+ln03@ machines> cat template.a2_postjob
+#!/bin/bash
+# Batch system directives
+{{ batchdirectives }}
+# added in template file:
+#SBATCH --time=00:10:00
+#SBATCH --nodes=1
+#SBATCH --mem=4G
+#SBATCH --tasks-per-node=1
+#SBATCH --output={{ job_id }}.%j
+#echo Running  $@
+pwd
+ls
+
+./xmlquery RESUBMIT CONTINUE_RUN STOP_OPTION   STOP_N    RESUBMIT  
+
+# ifESBMIT >0  and CONTINUE_RUN =FALSE and job seems ok then
+# CONTINUE_RUN=TRUE and case.submit
+# else
+
+OPTFINISHED='optclim_finished'
+if [[ -f $OPTFINISHED ]]
+then
+  ls -l $OPTFINISHED
+  bash $OPTFINISHED
+else
+  echo OPTFINISHED not found: $OPTFINISHED 
+fi
+
+```
 
