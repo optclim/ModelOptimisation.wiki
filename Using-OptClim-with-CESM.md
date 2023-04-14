@@ -1,8 +1,8 @@
-Using OptClim2 with CESM - preliminary write-up to be further developed.
+# Using OptClim2 with CESM 
 
 The background for using CESM with OptClim2 is as follows:
 1. OptClim class CESM.py
-- manages the cloning and settign of parameter values
+- manages the cloning and setting of parameter values
 - sets up the execution of the model
 
 2. Internal workflow in CESM, https://esmci.github.io/cime/versions/ufs_release_v1.0/html/users_guide/workflows.html
@@ -15,7 +15,7 @@ ${CIMEROOT}/scripts/create_newcase --case CASENAME --compset F2000climo --res f1
 
 3. Cloning the base case to make a new case is simple - a CIME command included in an OptClim script for CESM that manages the setting of parameter values. It avoids the need to rebuild the model.
 
-4. CESM uses namelists, but rather than editing these directly CESM provides  a file into which modifi9cations can eb written
+4. CESM uses namelists, but rather than editing these directly CESM provides  a file into which modifications can be written
 
 The user sets up an OptClim study by defining parameter values, simobs etc as is always needed but other than specifying that CESM is the model to run, there is no added action, so long as the base case is set up as noted above.
 
@@ -30,17 +30,14 @@ Directories/files in porting and in initial test:
 The file "lite_setup_for_cesm" just adds the minimum environment definitions:
 
 ```
-
           # define CIME directory and the model name we are using
     export CIMEROOT="/work/n02/shared/mjmn02/cesm/CESM2.1.3/my_cesm_sandbox/cime"
     export CIME_MODEL="cesm"
-
-
 ```
 
 # Adding a new workflow with an associated task:
- - config_workflow: establishes a new CIOME workflow, inserting a postrun taks between the model completing and archiving
- - template_a2.postjob: causes a script optclim_finished to run in a serial job, and this script was created by optclim in the OPtclim interface directory, to release the corresponding array job.
+ - config_workflow: establishes a new CIME workflow, inserting a postrun task between the model completing and archiving
+ - template_a2.postjob: causes a script optclim_finished to run in a serial job, and this script was created by optclim in the model's OptClim interface directory, to release the corresponding array job.
 
 ```
 ln03@ machines> diff config_workflow.xml config_workflow.original_xml 
@@ -81,6 +78,8 @@ ln03@ machines> diff config_workflow.xml config_workflow.original_xml
 < 
 <   </workflow_jobs>
 < 
+
+
 ln03@ machines> cat template.a2_postjob
 #!/bin/bash
 # Batch system directives
