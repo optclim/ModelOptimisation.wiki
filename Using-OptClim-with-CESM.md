@@ -28,9 +28,14 @@ Directories/files in porting and in initial test:
 | /work/n02/shared/mjmn02/OptClim/optclim3/base/CESM/base1 | BASE_CASE: Recreation of above, built not run,.This is the initial base case for testing.  This should not be a clone. When clone to make eg. zd001 then subdirectory IN THIS base1 directory hold the run data. |
 
 The file "lite_setup_for_cesm" just adds teh minimum envioronment definitions:
-'''
-code
 
-'''
+```
+
+          # define CIME directory and the model name we are using
+    export CIMEROOT="/work/n02/shared/mjmn02/cesm/CESM2.1.3/my_cesm_sandbox/cime"
+    export CIME_MODEL="cesm"
+
+
+```
 
 
