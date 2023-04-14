@@ -1,6 +1,6 @@
-# Using OptClim2 with CESM 
+# Linking CESM into OptClim2 
 
-The background for using CESM with OptClim2 is as follows:
+The following are used to connect CESM with the OptClim framework:
 1. OptClim class CESM.py
 - manages the cloning and setting of parameter values
 - sets up the execution of the model
@@ -27,7 +27,7 @@ Directories/files in porting and in initial test:
 ​| /work/n02/shared/mjmn02/cesm/cases/Wa2 | workflow example with F2000 case  |
 | /work/n02/shared/mjmn02/OptClim/optclim3/base/CESM/base1 | BASE_CASE: Recreation of above, built not run,.This is the initial base case for testing.  This should not be a clone. When clone to make eg. zd001 then subdirectory IN THIS base1 directory hold the run data. |
 
-The file "lite_setup_for_cesm" just adds the minimum environment definitions:
+The file "lite_setup_for_cesm" adds the minimum environment definitions, in addition to the generic OptClim setup of environment:
 
 ```
           # define CIME directory and the model name we are using
