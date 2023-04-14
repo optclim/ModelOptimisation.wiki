@@ -40,6 +40,8 @@ The file "lite_setup_for_cesm" adds the minimum environment definitions, in addi
  - template_a2.postjob: causes a script optclim_finished to run in a serial job, and this script was created by optclim in the model's OptClim interface directory, to release the corresponding array job.
 
 ```
+cd $CIMEROOT/config/cesm/machines
+
 ln03@ machines> diff config_workflow.xml config_workflow.original_xml 
 53,88d52
 <  <workflow_jobs id="optclim1">
