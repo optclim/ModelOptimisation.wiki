@@ -1,6 +1,11 @@
 After installing OptClim as below, see also the wiki pages specific to the model of interest to you: UKESM, MITgcm, CESM are available on Archer2.
-# Quick start
-Use the already installed scripts in account mjmn02.
+# Quick start to repeat a trial job for familiarity
+Use the already installed scripts in account mjmn02:
+- copy the coordinating script
+   - edit username and budget
+- copy a base job
+   - edit username and budget
+Skip the installation steps below.
 
 # Installation of own system
 
