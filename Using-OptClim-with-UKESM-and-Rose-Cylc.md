@@ -34,8 +34,8 @@ The directories and files created by OptClim are
 | ---- | -------- | ----- |
 | directory for the study | ./ex3 | | 
 | directory to connect each model run to OptClim | ex3/ea001,2... | includes links to the corresponding Cylc output data |
-| file to hold a new clones parameter values | yd00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
-| simobs for each run | xa00?/observations.json |  |
+| file to hold a new clones parameter values | ea00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
+| simobs for each run | ea00?/observations.json |  |
 | json file with parameters and simobs collated | ex3_start_final.json | |
 
 Note that this example is really to test the OptClim framework. The simobs are very artificial, in these cases not even being derived from model output, but derived from each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value. 
@@ -163,12 +163,6 @@ Update the file "state" to "finished"
 ``` 
 
 The main purpose of the state file is to allow recognition of the models that need to be cloned and run.
-
-# Additional installations for using UKESM in OptClim
-## to use GeosMeta
- This is a workaround, hopefully just until new PUMA is available.
- - register to use GeosMeta, requesting support from 
- - install and configure the GeosMeta client on both archer2 and PUMATEST
 
 ## on Archer2
   -  scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_4/bin 
