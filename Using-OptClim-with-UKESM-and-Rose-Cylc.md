@@ -1,71 +1,106 @@
 # Overview
 This page presumes familiarity with UKESM. ([Tutorial from NCAS](https://ncas-cms.github.io/um-training/useful-information.html))
-It describes how OptClim2 was linked to an exemplar UKESM model, illustrating a pattern suited to other Rose/Cylc models. 
+It describes how OptClim2 was linked to an exemplar UKESM model. 
 
-UKESM climate models are defined by and run using Rose/Cylc suites served from PUMA2. 
+UKESM climate models are defined by and run using Rose/Cylc suites  and are served from PUMA2. 
 
 OptClim requires that a "base model" suite be cloned, modified then run.
+
 In the case of UKESM this is as follows:
    - Cloning and running of a suite has to be done on PUMA2, using Rose commands
-   - The Rose commands are iinvoked by ssh onto puma2
+   - The Rose commands are invoked by ssh onto puma2
 
-Puma2 is used just as a server to cause a model to run. 
+Puma2 is used as a server to cause a model to run. 
 
-Parameter values have to be modified.  These are held in config files of ech cloned model, and are edited on Archer2 by a "prerun" task inserted in the model's Rose suite.
+Parameter values have to be modified.  These are held in config files of each cloned model, and are edited on Archer2 by a "prerun" task inserted in the model's Rose suite.
 
  This task also copies in prebuilt model executable(s).
    - For each model being run, as in all current OptCLim2A cases, OptClim sets up a corresponding (usually serial) batch job - this generates the simulated observables after the run has completed, and is part of the job synchronisation leading to the next run of the optimser.
    - The base suite includes a post-run task that releases this serial job when the model itself has completed.
 
 
-# The example case run on ARCHER2 with PUMATEST, when GeosMeta was used to communicate from ARCHER2 to PUMATEST
+# The example case run on ARCHER2
 The input/setup files for OptClim comprise, in a test example:
 | element | function |
 | ----- | ----- |
 | top studies' directory in Archer2 |/work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2 |
 | JSON to define the study | ex3_start.json |
-| base suite (run on PUMA2) | defined in the json,"study": "referenceModelDirectory":"base-db167" |
+| base suite | defined in the json,"study": "referenceModelDirectory":"base-db167" |
+
+Note the base suite, as well as each clone, is held on puma 2 in ~/roses
 
 The directories and files created by OptClim are
 | role | location | notes |
 | ---- | -------- | ----- |
 | directory for the study | ./ex3 | | 
-| directory to connect each model run to OptClim | ex3/xa001,2... | includes links to the corresponding Cylc output data |
+| directory to connect each model run to OptClim | ex3/ea001,2... | includes links to the corresponding Cylc output data |
 | file to hold a new clones parameter values | yd00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
 | simobs for each run | xa00?/observations.json |  |
 | json file with parameters and simobs collated | ex3_start_final.json | |
 
-Note that this example is really to test the OptClim framework, to see that new parameters are managed for the cloned jobs etc. The simobs are very artificial, in these cases not even being derived from model output, but derived from each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value. 
+Note that this example is really to test the OptClim framework. The simobs are very artificial, in these cases not even being derived from model output, but derived from each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value. 
 
 After a few runs (an initial set of 3, then a 4th run) the ...final.json file includes:
 ```
-   "parameters": {
+...         "targets": {
+        "comment": "Observed targets for optimisation. Should include constraint value.",
+        "comment_UKESM": "default run values less a bit",
+        "iau_nontrop_max_p_tst": 40000.0,
+        "diagcloud_qn_compregimelimit_tst": 20
+    },
+...
+ "standardModel": {
+        "SimulatedValues": {
+            "comment": "Values from default run -- used for display",
+            "iau_nontrop_max_p_tst": 40000.0,
+            "diagcloud_qn_compregimelimit_tst": 20
+        }
+    },
+    "costd": {
+        "ea001": 268700.5769104339,
+        "ea002": 219952.6354286304,
+        "ea003": 268700.5768846063,
+        "ea004": 171204.6939543423,
+        "ea005": 2.976319289236364,
+        "ea006": 1.9036052185533093e-10
+    },
+    "bestEval": "ea006",
+    "parameters": {
         "iau_nontrop_max_p": {
-            "xa001": 420000.0,
-            "xa002": 351060.0,
-            "xa003": 420000.0,
-            "xa004": 282120.00000000006
+            "ea001": 420000.0,
+            "ea002": 351060.0,
+            "ea003": 420000.0,
+            "ea004": 282120.00000000006,
+            "ea005": 39999.999874744695,
+            "ea006": 40000.00000000027
         },
         "diagcloud_qn_compregimelimit": {
-            "xa001": 28.0,
-            "xa002": 28.0,
-            "xa003": 26.020000000000003,
-            "xa004": 27.99999999853747
+            "ea001": 28.0,
+            "ea002": 28.0,
+            "ea003": 26.020000000000003,
+            "ea004": 27.99999999853747,
+            "ea005": 24.209151102927052,
+            "ea006": 19.999999999999996
         }
     },
     "simObs": {
         "iau_nontrop_max_p_tst": {
-            "xa001": 420000.0,
-            "xa002": 351060.0,
-            "xa003": 420000.0,
-            "xa004": 282120.00000000006
+            "ea001": 420000.0,
+            "ea002": 351060.0,
+            "ea003": 420000.0,
+            "ea004": 282120.00000000006,
+            "ea005": 39999.999874744695,
+            "ea006": 40000.00000000027
         },
         "diagcloud_qn_compregimelimit_tst": {
-            "xa001": 28.0,
-            "xa002": 28.0,
-            "xa003": 26.020000000000003,
-            "xa004": 27.99999999853747
+            "ea001": 28.0,
+            "ea002": 28.0,
+            "ea003": 26.020000000000003,
+            "ea004": 27.99999999853747,
+            "ea005": 24.209151102927052,
+            "ea006": 19.999999999999996
         }
+
 ```
 
 The parameters generated by the runAlgorithm.py are held in files runParams.json, and are then applied to the atmos suite config file, from which they are passeed (by the UM code) into the namelist. So if two such runs' namelists are compared:
@@ -83,74 +118,7 @@ exa1> diff xa003/my_cylc_link/ATMOSCNTL xa004/my_cylc_link/ATMOSCNTL
 > iau_nontrop_max_p=282120.00000000006,
 ```
 
-## Outline of the outer Rose-Cylc workflow that causes the cloning - runs on  PUMATEST
-All these tasks - and probably this entire suite - will be removed/replaced when PUMATEST is replaced by PUMA@ARCHER2.
-The use of GeosMeta is described on [wiki page.](https://github.com/optclim/ModelOptimisation/wiki/The-role-of-GeosMeta-with-OptClim2-for-UKESM)
-Here the setup of this outer loop, that polls for clone requests and fulfils them, is described.
 
-### Environment set for the suite in rose.config 
-
-| Name | Purpose |
-| ---- | ------  |
-| OPT_JSON_TEMPLATE | On Archer2  - the JSON to be used for the study, but with "XSTUDYNAMEX" text where the study name would be. Makes for easy reuse of a JSON file. |
-| OPT_STUDY_PARENT | the directory in which a new study is to be created and run |
-| OPT_GET_RUNS | the utility on Archer2 that finds runs in the state requiring cloning  (those defined by the runAlgorithm) |
-| OPT_EXEDIR_SUITE | the suite from which executables are copied in cloned jobs. |
-
-The user will:
-- amend the paths to their own working directories. (/home.... are on PUMATEST)
-- set their study directory and name
-
-```
-CYLC_VERSION='7.8.7'
-ROSE_VERSION='2019.01.3'
-HPC_ACCOUNT='n02-optclim'
-HPC_HOST='login.archer2.ac.uk'
-HPC_USER='mjmn02'
-OPT_SETUP_A2='/home/n02/n02/mjmn02/setup_optclim2.sh'
-OPT_PUMA_BIN='/home/mjm/dev/ModelOptimisation/Rose/onPUMA'
-OPT_GET_RUNS='/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose/checkruns/bin/getOptClimRun.py'
-OPT_SEND_RUNS='/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose/geosm/gmopt_clone_request.py'
-OPT_PUMA_RECV_AND_CLONE='/home/mjm/dev/ModelOptimisation/Rose/geosm/gmopt_accept_req.py'
-OPT_JSON_TEMPLATE='/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM/ex1_ukesm_dfols.json'
-OPT_EXEDIR_SUITE='u-cl132'
-OPT_BASE_SUITE='base_um11atm'
-OPT_STUDY_PARENT='/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2'
-OPT_STUDY_DIR='/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/ex3'
-OPTCLIM_STUDY='ex3'
-```
-(Note the last two lines need to be consistent.)
-
-###Schedule of tasks
-- Runs task startopt to begin OptClim on Archer2
-- Loops periodically to 
-   -- get requests for clones from Archer2 every 30 minutes
-   -- clone the base job
-```
-    [[dependencies]]
-        [[[R1]]]
-             graph = startopt
-        [[[PT30M]]]
-             graph = sendreq[-PT30M] => getreq => sendreq 
-```
-
- 
-### Startup task, startopt - runs on Archer2
-- sets up OptClim and GeosMeta client environments
-- sets up the new study's JSON file by editing the template.
-- runs python runAlgorithm.py, the OptClim top script that identifies clones to be made
-- Runs a utility to find models that have yet to be cloned, as defined in runAlgorithm
-
-### sendreq task - runs on Archer2
-- sets up OptClim and GeosMeta client environments
-- Runs a utility to find models that have yet to be cloned, as defined in runAlgorithm
-- Enters in GeosMeta the requests for these models to be cloned (sending a message in effect)
-- changes he state of the requested models (in the RUNDIR) to QUEUED.
-
-### getreq task - runs on PUMATEST
- - receives requests from GeosMeta (changing their status in GeosMeta to avoid repetition)
- - runs a script to clone 
-  
 ##  Outline of the base job
 This is cloned for each run and comprises a standard UKESM suite (atmos only run) with the following amendments.
 ### suite.rc - defines variables for the suite
@@ -162,15 +130,19 @@ This is also replicated for each model, and has two template fields (to be avoid
 These fields are replaced by the script that clones this base job.
 
 The definitions in the base job config file, added due to OptClim, are the following:
-
+'''
+$ grep OPT rose-suite.conf 
+TASK_OPTCLIM=true
+OPT_SOURCE_SHARE='/work/n02/n02/tetts/cylc-run/u-db167/share/'
+OPTCLIM_RUNDIR='xxxx'
+OPTCLIM_PARAM_EDIT="/work/n02/shared/mjmn02/sw/conda/opt_4/bin/modeloptimisation2-create"
+'''
+where
 | variable | purpose | value |
 | -------- | ------- | ----- |
-| OPT_SOURCE_SHARE | location of the preexisting executables | '/work/n02/n02/mjmn02/cylc-run/u-cl132/share/' |
-| OPT_STUDY_PARENT | top directory on Archer2 in which the study and all subdirectories for models are created | /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM'|
-| OPTCLIM_STUDY_DIR | directory in which the study will be created | '/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM/wwww' |
-| OPTCLIM_STUDY | template field for them study name | 'wwww' |
-| OPTCLIM_RUNDIR | run directory | '/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM/wwww/yyyy' |
-| OPTCLIM_RUN | run name | 'yyyy' |
+| OPT_SOURCE_SHARE | location of the preexisting executables | '/work/n02/n02/tetts/cylc-run/u-db167/share/' |
+| OPTCLIM_RUNDIR | run directory, the cloning script replaces the xxxx by the cloned suite name | 'xxxx' |
+| OPTCLIM_PARAM_EDIT | python utility,  explained further below |  "/work/n02/shared/mjmn02/sw/conda/opt_4/bin/modeloptimisation2-create" |
 
 ### Cylc scheduling graph
 This is the sequence of tasks run from Cylc for each model:
@@ -199,17 +171,17 @@ The main purpose of the state file is to allow recognition of the models that ne
  - install and configure the GeosMeta client on both archer2 and PUMATEST
 
 ## on Archer2
-  -  scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_1/bin 
- - BUT If users wanted their own, then the guidance on the installation page should be followed, and then (on archer2) also  download repository ModelOptimisation2 and in its top directory.  This is used in OptClim2 for the editing of UKESM parameters, explained further below.
- ```
+  -  scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_4/bin 
+ - BUT If users wanted their own, then the guidance on the installation page should be followed, and then (on archer2) 
+
+```
 python setup.py install
 ```
 However, note that if instead of install, the "develop" command is used then, according to https://python-packaging-tutorial.readthedocs.io/en/latest/setup_py.html, new parameters can be added to the python module without reinstalling.
 
-## On PUMATEST
- - Install the archer2 branch of this repository, but only the directory tree under ModelOptimisation/Rose is used on PUMATEST.
- - install and configure the GeosMeta client - requires help related to security of the service.
-
+## On puma2
+ - Install the archer2 branch of this repository, but only the directory tree under ModelOptimisation/Rose is used on PUMA2
+ 
 # Adding parameters for use by OptClim
 At present this entails setting up your own python environment so you can make amendments for the parameters you are using by:
 1. adding to the study's JSON file: for each parameter, its range and default value (that typically used), and initial value for OptClim 
@@ -218,33 +190,13 @@ At present this entails setting up your own python environment so you can make a
 
 # Starting a run.
 
-- check GeosMeta is running (To be documented: run a test. Currently GeosMeta is not automatically available - proper hosting is being set up )
 - Setup suites as described above
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
-
-Rose suites are held in the ~/roses directory on PUMATEST. To run this test  example:
-```
-cd a2-puma-gm_3
-rose suite-run
-```
-
-- the rose graphical interface opens: this does not show the model suites, just the outer loop. (File->"open another suite" is an easy way to see the suites for your models; "Control-> poll all " updates to give the state of the tasks in a suite)
-- On PUMATEST, "cylc gscan & " shows all current suites.
+- On PUMA2, "cylc gscan & " shows all current suites.
 - On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
   -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
   -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
-- the model completes quickly so is not always caught by the squeue, but here is an example:
-```
-             JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
-           1928671    serial    REor9   mjmn02  PENDING       0:00     20:00      1 (Dependency)
-     1928669_[1-3]    serial    PPor9   mjmn02  PENDING       0:00     20:00      1 (JobHeldUser)
-           1928782    serial a2-puma-   mjmn02  RUNNING       0:03     20:00      1 dvn01
-           1928775  standard ym002_ba   mjmn02 COMPLETI       0:35     20:00      1 nid003416
-           1928780  standard ym001_ba   mjmn02  RUNNING       0:10     20:00      1 nid005090
-           1928776  standard ym003_ba   mjmn02  RUNNING       0:15     20:00      1 nid003688
-```
-- wait for a few minutes (5 or so) and then check on pumatest ~/roses and in this case three new rose suites will be created.
-- to stop a study, on PUMATEST "cylc stop suitename"
+- to stop a study, on PUMA2 "cylc stop suitename"
  
 Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
 
