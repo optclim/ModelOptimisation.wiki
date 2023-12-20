@@ -1,5 +1,5 @@
 **This page is now irrelevant - kept in case of future need but the requirement explained below disappeared when NCAS and ARCHER systems folk cooperated in deploying puma2 in October 2023.**
-
+ The role of GeosMeta with OptClim2 for UKESM
 PUMATEST _**was**_ a server run by NCAS in part to manage and run Rose/Cylc suites.  These define workflow that builds and runs UKESM. With OptClim2, models generate data in turn used to generate parameters sets for new models.  In effect we wish to treat PUMATEST as a service for receiving requests for model clones and for initiating a Rose suite. Cloning entails simply copying a pre-existing Rose suite
  
 It was hoped that a  script on PUMATEST and  invoked from ARCHER2 would control the cloning and suite management There were two simple possibilities that proved unusable: 
