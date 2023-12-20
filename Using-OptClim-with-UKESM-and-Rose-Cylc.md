@@ -24,10 +24,7 @@ The input/setup files for OptClim comprise, in a test example:
 | ----- | ----- |
 | top studies' directory in Archer2 |/work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2 |
 | JSON to define the study | ex3_start.json |
-| base suite (run on PUMA2) | defined in teh json, "study": {
-    "comment": "Parameters that specify the study. Used by framework and not by optimisation routines",
-    "referenceModelDirectory":"base-db167",
- |
+| base suite (run on PUMA2) | defined in the json,"study": {"referenceModelDirectory":"base-db167"} |
 
 The directories and files created by OptClim are
 | role | location | notes |
@@ -35,8 +32,6 @@ The directories and files created by OptClim are
 | directory for the study | ./exa1 | | 
 | directory to connect each model run to OptClim | exa1/xa001,2... | includes links to the corresponding Cylc output data |
 | file to hold a new clones parameter values | yd00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
-| Cylc directory for each model clone on Archer2 | /work/n02/n02/mjmn02/cylc_run/yj001_base_um11atm | | 
-| Cylc directory polling on PUMATEST for requests for clones |  /work/n02/n02/mjmn02/a2-puma-gm_3 | |
 | simobs for each run | xa00?/observations.json |  |
 | json file with parameters and simobs collated | start_exa1_final.json 
 
