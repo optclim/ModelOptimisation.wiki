@@ -167,11 +167,12 @@ The main purpose of the state file is to allow recognition of the models that ne
 ## on Archer2
   -  scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_4/bin 
  - BUT If users wanted their own, then the guidance on the installation page should be followed, and then (on archer2) 
-
+Then 
+cd $OPTCLIMTOP/../pre_puma2/ModelOptimisation2
 ```
-python setup.py install
+python setup.py develop
 ```
-However, note that if instead of install, the "develop" command is used then, according to https://python-packaging-tutorial.readthedocs.io/en/latest/setup_py.html, new parameters can be added to the python module without reinstalling.
+However, note that if instead of the usual install, the "develop" command is used then, according to https://python-packaging-tutorial.readthedocs.io/en/latest/setup_py.html, new parameters can be added to the python module without reinstalling.
 
 ## On puma2
  - Install the archer2 branch of this repository, but only the directory tree under ModelOptimisation/Rose is used on PUMA2
