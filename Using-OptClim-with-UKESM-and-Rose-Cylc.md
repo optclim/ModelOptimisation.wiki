@@ -24,16 +24,16 @@ The input/setup files for OptClim comprise, in a test example:
 | ----- | ----- |
 | top studies' directory in Archer2 |/work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2 |
 | JSON to define the study | ex3_start.json |
-| base suite (run on PUMA2) | defined in the json,"study": {"referenceModelDirectory":"base-db167"} |
+| base suite (run on PUMA2) | defined in the json,"study": "referenceModelDirectory":"base-db167" |
 
 The directories and files created by OptClim are
 | role | location | notes |
 | ---- | -------- | ----- |
-| directory for the study | ./exa1 | | 
-| directory to connect each model run to OptClim | exa1/xa001,2... | includes links to the corresponding Cylc output data |
+| directory for the study | ./ex3 | | 
+| directory to connect each model run to OptClim | ex3/xa001,2... | includes links to the corresponding Cylc output data |
 | file to hold a new clones parameter values | yd00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
 | simobs for each run | xa00?/observations.json |  |
-| json file with parameters and simobs collated | start_exa1_final.json 
+| json file with parameters and simobs collated | ex3_start_final.json | |
 
 Note that this example is really to test the OptClim framework, to see that new parameters are managed for the cloned jobs etc. The simobs are very artificial, in these cases not even being derived from model output, but derived from each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value. 
 
