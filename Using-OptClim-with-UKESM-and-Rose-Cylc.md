@@ -20,6 +20,9 @@ Parameter values have to be modified.  These are held in config files of each cl
 
 
 # The example case run on ARCHER2
+```
+runAlgorithm.py ex3_start.json  > trace.txt 2>&1 &
+```
 The input/setup files for OptClim comprise, in a test example:
 | element | function |
 | ----- | ----- |
@@ -186,6 +189,9 @@ At present this entails setting up your own python environment so you can make a
 # Starting a run.
 
 - Setup suites as described above
+On archer2:
+```
+```y
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
 - On PUMA2, "cylc gscan & " shows all current suites.
 - On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
@@ -206,14 +212,14 @@ export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
 export OPT_ROSE=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose
 export OPT_UKESM=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM
 ```
-  # pytest
+  # pytest - not updated for the system without GeosMeta - does not currently work as it tries to ssh into puma2
 After setting up the OPTCLIMTOP environment variable
 ```
 cd $OPTCLIMTOP/ModelOptimisation
 pytest -s OptClimVn2/test_UKESM.py
 The option -s makes visible output from print statements.
 ```
-This runs tests of the relevant methods in UKESM.py and its parent class ModelSimulation. (This code is based on OptClim2 which had functions for the model HadCM3 that are not needed here.)
+This runs tests of the relevant methods in UKESM.py and its parent class ModelSimulation.
 It tests the ability to:
 - write parameters into the interface directory, and 
 - to write the status file.
