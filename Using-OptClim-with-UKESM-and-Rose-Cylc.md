@@ -189,9 +189,10 @@ At present this entails setting up your own python environment so you can make a
 # Starting a run.
 
 - Setup suites as described above
-On archer2:
+On archer2, in study's top directory with the json config:
 ```
-```y
+runAlgorithm.py ex3_start.json > trace.ex3 2>&1 &
+```
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
 - On PUMA2, "cylc gscan & " shows all current suites.
 - On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
@@ -211,17 +212,5 @@ export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
 
 export OPT_ROSE=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose
 export OPT_UKESM=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM
-```
-  # pytest - not updated for the system without GeosMeta - does not currently work as it tries to ssh into puma2
-After setting up the OPTCLIMTOP environment variable
-```
-cd $OPTCLIMTOP/ModelOptimisation
-pytest -s OptClimVn2/test_UKESM.py
-The option -s makes visible output from print statements.
-```
-This runs tests of the relevant methods in UKESM.py and its parent class ModelSimulation.
-It tests the ability to:
-- write parameters into the interface directory, and 
-- to write the status file.
-It uses files in ModelOptimisation/UKESM/input_pytest
+
 
