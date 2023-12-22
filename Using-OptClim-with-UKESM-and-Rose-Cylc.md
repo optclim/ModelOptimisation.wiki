@@ -213,4 +213,29 @@ export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
 export OPT_ROSE=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose
 export OPT_UKESM=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM
 
+# Generating simulated observables
+An array job is created for each model instance, by the OptClim framework in config.py.
+It is released when the postrun task in the model suite is run, calling optclim_finished in that runs's interface dirrectory, ea001/2/.
+
+The json config file for the study specifies the name of a shell script that is called from this array job.
+
+In a PP… output from an array job creates output in stuidydir/jpbOPutput/PP.... out
+
+The specified user script:
+ - sets its environment
+ - calls (usually) a python script to generate the simulated observables, put in observables.json (unless otherwise specified in the config file)
+
+It is run in the model interface directory (such as ea001 ) 
+
+Arguments are:
+- json config filepath for the study
+- filename , usually observables.json (mayeb superflupous to define this, but we do)
+
+Inputs:
+ - In  the interface directory , e.g. /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2/ex3/ea005 exists a symlink tot he cylc suite's history directory, in which data derived by the model are held.
+
+Outputs:
+ - simulate observables in the file whose name was specified in the arguments 9observables.json typically)
+
+Once all such array jobs are run, then the runAlgorithm is executed, this from a further serial job which was also set up with the relevant dependencies by OptClim
 
