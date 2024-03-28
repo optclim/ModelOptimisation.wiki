@@ -178,7 +178,11 @@ python setup.py develop
 However, note that if instead of the usual install, the "develop" command is used then, according to https://python-packaging-tutorial.readthedocs.io/en/latest/setup_py.html, new parameters can be added to the python module without reinstalling.
 
 ## On puma2
- - Install the archer2 branch of this repository, but only the directory tree under ModelOptimisation/Rose is used on PUMA2
+ - See notes below:  either Install the archer2 branch of this repository, but only the directory tree under ModelOptimisation/Rose is used on PUMA2
+ - Or use the mjmn02 code
+ - And whichever. check your .bash_profile and .bashrc are as noted below.
+ - to be able to use the cycl gscan and gcylc applications, enable X when connecting to ARCHER2 and then on to PUMA2
+
  
 # Adding parameters for use by OptClim
 At present this entails setting up your own python environment so you can make amendments for the parameters you are using by:
@@ -194,7 +198,9 @@ On archer2, in study's top directory with the json config:
 runAlgorithm.py ex3_start.json > trace.ex3 2>&1 &
 ```
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
-- On PUMA2, "cylc gscan & " shows all current suites.
+- On PUMA2, "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc
+![image](https://github.com/optclim/ModelOptimisation/assets/12187463/22745067-cdc9-4379-b4d7-dcc5ac3a7ca7)
+
 - On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
   -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
   -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
@@ -271,5 +277,6 @@ OptClimVn2/UKESM.py:306
     "comment": "Parameters that specify the study. Used by framework and not by optimisation routines",
     "referenceModelDirectory": "base-db167",
 ```
+
 
 
