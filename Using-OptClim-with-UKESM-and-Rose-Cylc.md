@@ -123,7 +123,7 @@ exa1> diff xa003/my_cylc_link/ATMOSCNTL xa004/my_cylc_link/ATMOSCNTL
 
 
 ##  Outline of the base job
-This is cloned for each run and comprises a standard UKESM suite (atmos only run) with the following amendments.
+This is held on puma2 where it is cloned for each run.  It comprises a standard UKESM suite (atmos only run) with the following amendments.
 ### suite.rc - defines variables for the suite
 This is also replicated for each model, and has two template fields (to be avoided in near future with rose options to override env variables, --define-suite):
 
@@ -203,7 +203,8 @@ runAlgorithm.py ex3_start.json > trace.ex3 2>&1 &
 Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
 
 # Notes for developers
-  # set up environment
+  # set up environment on archer2
+
 ```
 export OPTCLIMTOP=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation
 export PATH=/work/n02/shared/mjmn02/sw/conda/opt_1/bin/:$OPTCLIMTOP/tools:$PATH
@@ -238,4 +239,31 @@ Outputs:
  - simulate observables in the file whose name was specified in the arguments 9observables.json typically)
 
 Once all such array jobs are run, then the runAlgorithm is executed, this from a further serial job which was also set up with the relevant dependencies by OptClim
+
+ # setup on puma2
+```
+cat ~/.bash_profile 
+# Ensure persistent ssh-agent
+. $HOME/.ssh/ssh-setup
+export PATH="/home/n02/n02/mjmn02/PF/pf_puma":$PATH
+[[ $- == *i* ]] && . ~/.bashrc
+```
+and
+```
+cat ~/.bashrc
+export PATH="/home/n02/n02/mjmn02/PF/pf_puma":$PATH
+[[ $- != *i* ]] && return # Stop here if not running interactively
+. ~fcm/metomi/bin/mosrs-setup-gpg-agent
+```
+NOTE: unless you do install your own directory pf_puma, leave the mjmmn02 in there!
+
+ # what happens with a cludgy hardcoded filepath
+```
+OptClimVn2/UKESM.py:306
+        pumacmd="/home/n02/n02/mjmn02/dev/ModelOptimisation/Rose/onPUMA/launchArun.sh"
+        cloneCmd="ssh puma2 %s %s %s \n" %(pumacmd,self.dirPath,self.refDirPath())
+        subout=subprocess.check_output(cloneCmd, shell=True)  # submit the script
+```
+# need base job on puma2, suite name in the json of the study.
+# if not using the mjmn02 code on puma2 (should be ok!) need to fix the hard coded file path - bug 3 in this github project... 
 
