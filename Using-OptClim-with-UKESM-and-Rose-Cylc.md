@@ -198,7 +198,16 @@ On archer2, in study's top directory with the json config:
 runAlgorithm.py ex3_start.json > trace.ex3 2>&1 &
 ```
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
-- On PUMA2, "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc
+- wait a few minutes before worrying then on ARCHER2:
+```
+squeue -u mjmn02 -l
+Thu Mar 28 15:58:30 2024
+             JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
+           6084151    serial    REST3   mjmn02  PENDING       0:00     20:00      1 (Dependency)
+     6084150_[1-5]    serial    PPST3   mjmn02  PENDING       0:00     20:00      1 (JobHeldUser)
+```
+
+- On PUMA2,  "cylc scan" or "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc
 ![image](https://github.com/optclim/ModelOptimisation/assets/12187463/22745067-cdc9-4379-b4d7-dcc5ac3a7ca7)
 
 - On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
@@ -277,6 +286,11 @@ OptClimVn2/UKESM.py:306
     "comment": "Parameters that specify the study. Used by framework and not by optimisation routines",
     "referenceModelDirectory": "base-db167",
 ```
+
+# to stop a suite
+on archer2, kill jobs
+
+on puma2:
 
 
 
