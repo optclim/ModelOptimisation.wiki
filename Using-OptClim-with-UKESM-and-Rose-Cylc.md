@@ -182,6 +182,7 @@ However, note that if instead of the usual install, the "develop" command is use
  - Or use the mjmn02 code
  - And whichever. check your .bash_profile and .bashrc are as noted below.
  - to be able to use the cycl gscan and gcylc applications, enable X when connecting to ARCHER2 and then on to PUMA2
+![image](https://github.com/optclim/ModelOptimisation/assets/12187463/ba884f06-ea54-4dd2-960f-3851cb4a36c8)
 
  
 # Adding parameters for use by OptClim
