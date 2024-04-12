@@ -219,7 +219,7 @@ Thu Mar 28 15:58:30 2024
 Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
 
 # Notes for developers
-  # set up environment on archer2
+## set up environment on archer2
 
 ```
 export OPTCLIMTOP=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation
@@ -230,13 +230,13 @@ export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
 export OPT_ROSE=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose
 export OPT_UKESM=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM
 
-# Generating simulated observables
+## Generating simulated observables
 An array job is created for each model instance, by the OptClim framework in config.py.
-It is released when the postrun task in the model suite is run, calling optclim_finished in that runs's interface dirrectory, ea001/2/.
+It is released when the postrun task in the model suite is run, calling optclim_finished in that runs's interface directory, ea001/2/.
 
 The json config file for the study specifies the name of a shell script that is called from this array job.
 
-In a PP… output from an array job creates output in stuidydir/jpbOPutput/PP.... out
+In a PP… output from an array job creates output in studydir/jobOutput/PP.... out
 
 The specified user script:
  - sets its environment
@@ -246,7 +246,7 @@ It is run in the model interface directory (such as ea001 )
 
 Arguments are:
 - json config filepath for the study
-- filename , usually observables.json (mayeb superflupous to define this, but we do)
+- filename , usually observables.json (maybe superfluous to define this, but we do)
 
 Inputs:
  - In  the interface directory , e.g. /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2/ex3/ea005 exists a symlink to the cylc suite's history directory, in which data derived by the model are held.
@@ -256,27 +256,6 @@ Outputs:
 
 Once all such array jobs are run, then the runAlgorithm is executed, this from a further serial job which was also set up with the relevant dependencies by OptClim
 
- # setup on puma2
-
-```
-cat ~/.bash_profile 
-# Ensure persistent ssh-agent
-. $HOME/.ssh/ssh-setup
-export PATH="/home/n02/n02/mjmn02/PF/pf_puma":$PATH
-[[ $- == *i* ]] && . ~/.bashrc
-```
-and
-
-```
-cat ~/.bashrc
-export PATH="/home/n02/n02/mjmn02/PF/pf_puma":$PATH
-[[ $- != *i* ]] && return # Stop here if not running interactively
-. ~fcm/metomi/bin/mosrs-setup-gpg-agent
-```
-NOTE: unless you do install your own directory pf_puma, leave the mjmmn02 in there!
-
- # what happens with a cludgy hardcoded filepath
-```
 OptClimVn2/UKESM.py:306
         pumacmd="/home/n02/n02/mjmn02/dev/ModelOptimisation/Rose/onPUMA/launchArun.sh"
         cloneCmd="ssh puma2 %s %s %s \n" %(pumacmd,self.dirPath,self.refDirPath())
