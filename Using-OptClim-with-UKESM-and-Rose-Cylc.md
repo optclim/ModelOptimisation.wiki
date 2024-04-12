@@ -257,6 +257,7 @@ Outputs:
 Once all such array jobs are run, then the runAlgorithm is executed, this from a further serial job which was also set up with the relevant dependencies by OptClim
 
  # setup on puma2
+
 ```
 cat ~/.bash_profile 
 # Ensure persistent ssh-agent
@@ -265,6 +266,7 @@ export PATH="/home/n02/n02/mjmn02/PF/pf_puma":$PATH
 [[ $- == *i* ]] && . ~/.bashrc
 ```
 and
+
 ```
 cat ~/.bashrc
 export PATH="/home/n02/n02/mjmn02/PF/pf_puma":$PATH
