@@ -8,20 +8,20 @@ Please explore the directory /work/n02/shared/mjmn02/OptClim/optclim3/studies/UK
 The input/setup files for OptClim comprise, in this test example:
 | element | function |
 | ----- | ----- |
-| top studies' directory in Archer2 |/work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2/demo/dummy |
-| JSON to define the study | ex3_start.json |
-| base suite | defined in the json,"study": "referenceModelDirectory":"base-db167" |
+| top studies' directory in Archer2 |/work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2/demo |
+| JSON to define the study | demo1.json |
+| base suite | defined in the json,"study": "referenceModelDirectory":"fake-nrun" |
 
-Note the base suite, as well as each clone, is held on puma 2 in ~/roses
+Note the base suite, as well as each clone, is held on puma2 in ~mjmn02/roses
 
 The directories and files created by OptClim are
 | role | location | notes |
 | ---- | -------- | ----- |
 | directory for the study | ./dummy | | 
-| interface directory to connect each model run to OptClim | de001,2... | includes links to the corresponding Cylc output data |
-| file to hold a new clones' parameter values | de00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
-| simobs for each run | de00?/observations.json |  |
-| json file with parameters and simobs collated | demo_final.json | |
+| interface directory to connect each model run to OptClim | dn001,2... | includes links to the corresponding Cylc output data |
+| file to hold a new clones' parameter values | dn00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
+| simobs for each run | dn00?/observations.json |  |
+| json file with parameters and simobs collated | demo1_final.json | |
 
 Note that this example is really to test the OptClim framework. The simobs are very artificial, in these cases not even being derived from model output, but derived from each parameter so a simobs called iau_nontrop_max_p_tst is derived from the iau_nontrop_max_p parameter value. 
 
@@ -134,9 +134,9 @@ where
 ### Cylc scheduling graph
 This is the sequence of tasks run from Cylc for each model:
 ```
-optclim_reuse => optclim_prerun => recon => atmos => optclim_postrun 
+optclim_reuse => optclim_prerun => recon => fakemodel=> optclim_postrun 
 ```
-In practice its a bit more messy than that as multiple jobs (cycles) within a model instance are accommodated, and some other setup jobs run related to ancils, recon is not mandatory. Once the demo model is running, cycl gscan, then with right click on one of the runnin gmodesl shows
+In practice its often a bit more messy than that as multiple jobs (cycles) within a model instance are accommodated, and some other setup jobs run related to ancils, recon is not mandatory. Once the demo model is running, cycl gscan, then with right click on one of the running model shows
 ![image](https://github.com/optclim/ModelOptimisation/assets/12187463/113a1dd1-a7fd-42a4-808a-22eca6204dd3)
 
 
@@ -170,7 +170,7 @@ At present this entails setting up your own python environment so you can make a
 - Setup suites as described above
 On archer2, in study's top directory with the json config:
 ```
-runAlgorithm.py ex3_start.json > trace.ex3 2>&1 &
+runAlgorithm.py demo.json > trace.txt 2>&1 &
 ```
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
 - wait a few minutes before worrying then on ARCHER2:
@@ -178,8 +178,8 @@ runAlgorithm.py ex3_start.json > trace.ex3 2>&1 &
 squeue -u mjmn02 -l
 Thu Mar 28 15:58:30 2024
              JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
-           6084151    serial    REST3   mjmn02  PENDING       0:00     20:00      1 (Dependency)
-     6084150_[1-5]    serial    PPST3   mjmn02  PENDING       0:00     20:00      1 (JobHeldUser)
+           6084151    serial    RE...   mjmn02  PENDING       0:00     20:00      1 (Dependency)
+     6084150_[1-5]    serial    PP..   mjmn02  PENDING       0:00     20:00      1 (JobHeldUser)
 ```
 
 - On PUMA2,  "cylc scan" or "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc
@@ -192,21 +192,10 @@ Thu Mar 28 15:58:30 2024
  
 Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
 
-# Notes for developers
-## set up environment on archer2
-
-```
-export OPTCLIMTOP=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation
-export PATH=/work/n02/shared/mjmn02/sw/conda/opt_1/bin/:$OPTCLIMTOP/tools:$PATH
-
-export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
-
-export OPT_ROSE=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose
-export OPT_UKESM=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM
 
 ## Generating simulated observables
 An array job is created for each model instance, by the OptClim framework in config.py.
-It is released when the postrun task in the model suite is run, calling optclim_finished in that runs's interface directory, ea001/2/.
+It is released when the postrun task in the model suite is run, calling optclim_finished in that runs's interface directory
 
 The json config file for the study specifies the name of a shell script that is called from this array job.
 
@@ -223,7 +212,7 @@ Arguments are:
 - filename , usually observables.json (maybe superfluous to define this, but we do)
 
 Inputs:
- - In  the interface directory , e.g. /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2/ex3/ea005 exists a symlink to the cylc suite's history directory, in which data derived by the model are held.
+ - In  the interface directory a symlink to the cylc suite's top directory, and also on completion the history directory, in which data derived by the model are held.
 
 Outputs:
  - simulate observables in the file whose name was specified in the arguments 9observables.json typically)
@@ -240,7 +229,7 @@ OptClimVn2/UKESM.py:306
 ```
 "study": {
     "comment": "Parameters that specify the study. Used by framework and not by optimisation routines",
-    "referenceModelDirectory": "base-db167",
+    "referenceModelDirectory": "fake-nrun",
 ```
 
 # Running the demo
@@ -248,14 +237,14 @@ Assuming you have already installed the system - see page OptClim-USESM installi
 
 1. copy base suite to your ~/roses directory on PUMA2:
 ```
-cp -r ~mjmn02/base-demo167 .
+cp -r ~mjmn02/fake-nrun .
 ```
 EDIT ARCHER2_USERNAME - replacing mjmn02.
 (if you changed the suite name in the copy, change it in the JSON below also)
 Here you can see what the suite looks like with
 ```
 rose suite-run -l   # registers (puts the suite in the  cylc directory) but does not run it
-cyls graph base-demo167
+cyls graph fake-nrun
 ```
 2. On ARCHER2 create a directory from which to start the study, and cd into it.
 
