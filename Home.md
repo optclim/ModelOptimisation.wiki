@@ -67,11 +67,12 @@ It is expected that first-time users will require some support and guidance - to
 This is on a best-efforts basis, and can be requested via  a list called optclim_developers  in the email domain mlist.is.ed.ac.uk.
 
 # Extensions made to the code for Archer2
-
+The ARCHER2 eCSE project developed these extensions as described in https://www.archer2.ac.uk/ecse/reports/ARCHER2-eCSE04-07-technical-report.pdf
 | Module | Amendments |
 | -----  | ---------- |
 | runAlgorithm.py | added import of each new model's class - it imports all valid models; no other change |
 | UKESM.py | Class for UKESM |
+| UKESM | additional software described in other wiki pages to use Rose/Cylc |
 | MITgcm.py | Class for models using MITgcm |
 | CESM.py | Class for CESM2 |
 | config.py | Specific functions for SLURM |
