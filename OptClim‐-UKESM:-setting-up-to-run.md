@@ -12,10 +12,19 @@ python setup.py develop
 Note that if in the above instead of the usual install, the "develop" command is used then, according to https://python-packaging-tutorial.readthedocs.io/en/latest/setup_py.html, new parameters can be added to the python module without reinstalling.
 
 ## On puma2
- - See notes below:  either Install the archer2 branch of this repository, but only the directory tree under ModelOptimisation/Rose is used on PUMA2
+ - Either Install the archer2 branch of this repository, although only the directory tree under ModelOptimisation/Rose is used on PUMA2
+That also has some code predating PUMA2. The only code run is that in /home/n02/n02/mjmn02/dev/ModelOptimisation/Rose/onPUMA/launchArun.sh, or your equivalent.
  - Or use the mjmn02 code
- - And whichever. check your .bash_profile and .bashrc are as noted below.
- - to be able to use the cylc gscan and gcylc applications, enable X when connecting to ARCHER2 and then on to PUMA2
+ - only the directory tree under ModelOptimisation/Rose is used on PUMA2
+That also has some code predating PUMA2. The only code run is that in /home/n02/n02/mjmn02/dev/ModelOptimisation/Rose/onPUMA/launchArun.sh, or your equivalent.
+
+Reminder: to be able to use the cylc gscan and gcylc applications, enable X when connecting to ARCHER2 and then on to PUMA2
 ![image](https://github.com/optclim/ModelOptimisation/assets/12187463/ba884f06-ea54-4dd2-960f-3851cb4a36c8)
+
+# CLUDGE TO TIDY AT SOME TIME:
+$OPTCLIMTOP/OptClimVn2/UKESM.py
+has two things to note:
+1. Each parameter must be known to the code here, although the correct location is not used - its just needs to be recognised. Best to remove that code. Hoever note this function writes runParams.txt to the interface directory. (From there it is used by the ModelOptimsiation2 code that does modify parameters.)
+2. Hardcoding of the path /home/n02/n02/mjmn02/dev/ModelOptimisation/Rose/onPUMA/launchArun.sh. If this path is included in PATH in .bash_profile it can be removed.
 
  
