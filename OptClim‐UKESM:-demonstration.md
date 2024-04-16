@@ -223,15 +223,13 @@ OptClimVn2/UKESM.py:306
         pumacmd="/home/n02/n02/mjmn02/dev/ModelOptimisation/Rose/onPUMA/launchArun.sh"
         cloneCmd="ssh puma2 %s %s %s \n" %(pumacmd,self.dirPath,self.refDirPath())
         subout=subprocess.check_output(cloneCmd, shell=True)  # submit the script
-
- # if not using the mjmn02 code on puma2 (should be ok!) need to fix the hard coded file path - bug 3 in this github project... 
- # need base job on puma2, suite name in the json of the study.
+If not using the mjmn02 code on puma2 (should be ok!) need to fix the hard coded file path - bug 3 in this github project... 
+ User needs  base job on puma2, in their own account and  suite name in the json of the study.
 ```
 "study": {
     "comment": "Parameters that specify the study. Used by framework and not by optimisation routines",
     "referenceModelDirectory": "fake-nrun",
 ```
-
 
 
 # Running the demo
