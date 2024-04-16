@@ -1,16 +1,7 @@
-After installing OptClim as below, see also the wiki pages specific to the model of interest to you: UKESM, MITgcm, CESM are available on Archer2.
-# Quick start to repeat a trial job for familiarity
-Use the already installed scripts in account mjmn02:
-- copy the coordinating script
-   - edit username and budget
-- copy a base job
-   - edit username and budget
-Skip the installation steps below.
-
 # Installation of own system
 
-1) Put the code somewhere convenient 
-2) Define in your environment OPTCLIMTOP where ever this is.
+1) Either clone the Archer2 branch of this repository or use existing one, OPTCLIMTOP=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation
+2) If you cloned to get your own workign directory, then set OPTCLIMTOP 
 3) Put $OPTCLIMTOP/OptClimVn2 and $OPTCLIMTOP/tools/optFunctions (and DFOLS and what ever else needed by your optimisation algorithm ) in your python search path.
 4) Add $OPTCLIMTOP/tools to your PATH.
 5) UKESM has additional requirements, see that wiki page please.
