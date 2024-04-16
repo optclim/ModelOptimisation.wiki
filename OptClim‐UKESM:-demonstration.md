@@ -218,13 +218,16 @@ Outputs:
  - simulate observables in the file whose name was specified in the arguments (observables.json typically)
 
 Once all such array jobs are run, then the runAlgorithm is executed, this from a further serial job which was also set up with the relevant dependencies by OptClim
-
+```
 OptClimVn2/UKESM.py:306
         pumacmd="/home/n02/n02/mjmn02/dev/ModelOptimisation/Rose/onPUMA/launchArun.sh"
         cloneCmd="ssh puma2 %s %s %s \n" %(pumacmd,self.dirPath,self.refDirPath())
         subout=subprocess.check_output(cloneCmd, shell=True)  # submit the script
+```
+
 If not using the mjmn02 code on puma2 (should be ok!) need to fix the hard coded file path - bug 3 in this github project... 
  User needs  base job on puma2, in their own account and  suite name in the json of the study.
+
 ```
 "study": {
     "comment": "Parameters that specify the study. Used by framework and not by optimisation routines",
