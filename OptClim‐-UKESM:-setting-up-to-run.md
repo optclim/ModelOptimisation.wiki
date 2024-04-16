@@ -1,3 +1,4 @@
+Prerequisite: https://github.com/optclim/ModelOptimisation/wiki/Installing-OptClim
 
 ## Python on Archer2
   -  OptClim scripts use the python conda environment, /work/n02/shared/mjmn02/sw/conda/opt_4/bin 
