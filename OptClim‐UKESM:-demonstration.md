@@ -134,11 +134,9 @@ where
 ### Cylc scheduling graph
 This is the sequence of tasks run from Cylc for each model:
 ```
-optclim_reuse => optclim_prerun => recon => fakemodel=> optclim_postrun 
+optclim_reuse => optclim_prerun => fakemodel => optclim_postrun 
 ```
 In practice its often a bit more messy than that as multiple jobs (cycles) within a model instance are accommodated, and some other setup jobs run related to ancils, recon is not mandatory. Once the demo model is running, cycl gscan, then with right click on one of the running model shows
-![image](https://github.com/optclim/ModelOptimisation/assets/12187463/113a1dd1-a7fd-42a4-808a-22eca6204dd3)
-
 
 ### optclim_reuse - runs on Archer2
 ```
@@ -157,7 +155,9 @@ Set up a "history" link to the location of the model output
 Update the run's "state" to "finished"
 ``` 
 
-The main purpose of the state file is to allow recognition of the models that need to be cloned and run before PUMA was upgraded.... may be able to drop it now.... not sure so leave well alone for now.
+The fakemodel types Hello World and stops - see the log file on puma.
+
+In each interface directory there is also a state file to allow recognition of the models that need to be cloned and run before PUMA was upgraded to permit ssh onto it form ARCHER2.... may be able to drop it now.... not sure so leave well alone for now.  
 
 # Adding parameters for use by OptClim
 At present this entails setting up your own python environment so you can make amendments for the parameters you are using by:
@@ -215,7 +215,7 @@ Inputs:
  - In  the interface directory a symlink to the cylc suite's top directory, and also on completion the history directory, in which data derived by the model are held.
 
 Outputs:
- - simulate observables in the file whose name was specified in the arguments 9observables.json typically)
+ - simulate observables in the file whose name was specified in the arguments (observables.json typically)
 
 Once all such array jobs are run, then the runAlgorithm is executed, this from a further serial job which was also set up with the relevant dependencies by OptClim
 
@@ -259,6 +259,7 @@ cp /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/demo/demo1.json .
 5. Start the suite
 runAlgorithm.py demo1.json 
 It takes a few minutes to load python libraries, run the optimiser, set up interface directories and in each the runParams.json file
+
 
 
 # to stop a suite
