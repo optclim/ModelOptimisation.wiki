@@ -260,18 +260,37 @@ Assuming you have already installed the system - see page OptClim-USESM installi
 1. copy base suite to your ~/roses directory on PUMA2:
 ```
 cp -r ~mjmn02/base-demo167 .
-(if you change the name here, change it in the JSON below also)
 ```
-2. On ARCHER2 create a directory form which to start the study, and cd into it.
+EDIT ARCHER2_USERNAME - replacing mjmn02.
+(if you changed the suite name in the copy, change it in the JSON below also)
+Here you can see what the suite looks like with
+```
+rose suite-run -l   # registers (puts the suite in the  cylc directory) but does not run it
+cyls graph base-demo167
+```
+2. On ARCHER2 create a directory from which to start the study, and cd into it.
 
 3. Copy the JSON that defines the run:
 ```
 cp /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/demo/demo1.json .
 ```
-
+4. setup your OptClim environment
+```
+. setup_optclim
+```
+5. Start the suite
+runAlgorithm.py demo1.json 
+It takes a few minutes to load python libraries, run the optimiser, set up interface directories and in each the runParams.json file
 
 
 # to stop a suite
-on archer2, kill jobs
+on archer2, kill jobs with "scancel"
 
-on puma2:
+on puma2: see whats running 
+```
+cylc scan
+```
+Use gscan for a updated graphical presentation - you can kill jobs in that too.
+```
+cylc stop suitename
+```
