@@ -24,8 +24,7 @@ Parameter values have to be modified.  These are held in config files of each cl
 
 The Python runAlgorithm.py initiates each set of runs, after assessing the simulated observations of already completed runs.
 
-The demo example is described below, and then steps for a new user to replicate it are given.
-It is suggested that you look at teh one already run, and then try to replicate it.
+See [demo example](https://github.com/optclim/ModelOptimisation/wiki/OptClim%E2%80%90UKESM:-demonstration)
 
 
 
