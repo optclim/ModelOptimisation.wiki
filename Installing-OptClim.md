@@ -6,14 +6,17 @@ On ARCHER2:
 4) Add $OPTCLIMTOP/tools to your PATH.
 5) UKESM has additional requirements, see that wiki page please.
 
-The usual way to achieve this is in ~/setsetup_optclim2.sh:
+The usual way to achieve this is in ~/setup_optclim2.sh:
 ```
 export OPTCLIMTOP=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation
 export PATH=/work/n02/shared/mjmn02/sw/conda/opt_4/bin/:$OPTCLIMTOP/tools:$PATH
 export PYTHONPATH=$OPTCLIMTOP:$OPTCLIMTOP/OptClimVn2:$PYTHONPATH
+
+# following are needed only for UKESM:
+
 export OPT_ROSE=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/Rose
 export OPT_UKESM=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation/UKESM
-export OPT_ST_UKESM=/work/n02/shared/mjmn02/OptClim/st2024
+export OPT_ST_UKESM=/work/n02/shared/mjmn02/OptClim/st2024  # used to access data for initial case(s) and simulated obs. calculations.
 export PATH=$OPT_ST_UKESM/comp_obs:$PATH
 ```
 
