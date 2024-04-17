@@ -165,13 +165,11 @@ At present this entails setting up your own python environment so you can make a
 2. amending the UKESM.py in $OPTCLIMTOP/OptClimVn2/UKESM.py - the OptClim2 code that manages parameter definitions, and also....
 3. amending ModelOptimisation2/UKESM.py (different file to the one just above! This is the new way to manage parameters used for UKESM).
 
-## Generating simulated observables
+# Generating simulated observables
 An array job is created for each model instance, by the OptClim framework in config.py.
-It is released when the postrun task in the model suite is run, calling optclim_finished in that runs's interface directory
+It is released when the optclim_postrun task in the model suite is run, calling optclim_finished in that run's interface directory
 
 The json config file for the study specifies the name of a shell script that is called from this array job.
-
-In a PP… output from an array job creates output in studydir/jobOutput/PP.... out
 
 The specified user script:
  - sets its environment
@@ -187,9 +185,11 @@ Inputs:
  - In  the interface directory a symlink to the cylc suite's top directory, and also on completion the history directory, in which data derived by the model are held.
 
 Outputs:
- - simulate observables in the file whose name was specified in the arguments (observables.json typically)
+ - simulate observables in the file whose name was specified in the arguments (observables.json typically), in the interface directory.
 
 Once all such array jobs are run, then the runAlgorithm is executed, this from a further serial job which was also set up with the relevant dependencies by OptClim
+
+# How OptClim starts a new model instance
 ```
 OptClimVn2/UKESM.py:306
         pumacmd="/home/n02/n02/mjmn02/dev/ModelOptimisation/Rose/onPUMA/launchArun.sh"
@@ -237,13 +237,22 @@ It takes a few minutes to load python libraries, run the optimiser, set up inter
 
 # Starting a run.
 
-- Setup suites as described above
-On archer2, in study's top directory with the json config:
+- Setup suites as described above in your ~/roses directory.
+On archer2, in studies' top directory with the json config:
 ```
 runAlgorithm.py demo.json > trace.txt 2>&1 &
 ```
 - Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
 - wait a few minutes before worrying then on ARCHER2:
+
+- On PUMA2,  "cylc scan" or "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc. 
+Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
+![image](https://github.com/optclim/ModelOptimisation/assets/12187463/22745067-cdc9-4379-b4d7-dcc5ac3a7ca7)
+
+- On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
+  -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
+  -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
+For example
 ```
 squeue -u mjmn02 -l
 Thu Mar 28 15:58:30 2024
@@ -252,17 +261,8 @@ Thu Mar 28 15:58:30 2024
      6084150_[1-5]    serial    PP..   mjmn02  PENDING       0:00     20:00      1 (JobHeldUser)
 ```
 
-- On PUMA2,  "cylc scan" or "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc
-![image](https://github.com/optclim/ModelOptimisation/assets/12187463/22745067-cdc9-4379-b4d7-dcc5ac3a7ca7)
-
-- On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
-  -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
-  -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
-- to stop a study, on PUMA2 "cylc stop suitename"
+These batch jobs direct STDOUT and STDERR output to studydir/jobOutput/PP....  and studydir/jobOutput/RE....
  
-Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
-
-
 
 
 # to stop a suite
