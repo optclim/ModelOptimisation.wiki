@@ -170,10 +170,10 @@ An array job is created for each model instance, by the OptClim framework in con
 It is released when the optclim_postrun task in the model suite is run, calling optclim_finished in that run's interface directory
 The json config file for the study specifies the name of a shell script that is called from this array job.
 
-## The user script:
+## The user script for calculating simulated observables:
  - sets its environment
  - calls (usually) a python script to generate the simulated observables, put in observables.json (unless otherwise specified in the config file)
-It is run by the software in the model interface directory (such as ea001 ) 
+It is run by the software with a pwd of the model interface directory (such as ea001 ) 
 
 Arguments are:
 - json config filepath for the study
@@ -185,7 +185,7 @@ Inputs:
 Outputs:
  - simulate observables in the file whose name was specified in the arguments (observables.json typically), in the interface directory.
 
-## Steps to take:
+## Steps to take to define simobs:
 In the study's JSON file set up each simulated observable with 
  - target values 
  - covariances - to be documented
