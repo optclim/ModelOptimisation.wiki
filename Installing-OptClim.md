@@ -1,6 +1,6 @@
 # Set up the OptClim environment (any model supported - UKESM has extra guidance.)
 On ARCHER2:
-1) Either clone the Archer2 branch of this repository or use existing one, OPTCLIMTOP=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation
+1) Either clone the Archer2 branch of this repository (git clone git@github.com:optclim/ModelOptimisation.git; git checkout Archer2) or use existing one, OPTCLIMTOP=/work/n02/shared/mjmn02/OptClim/optclim3/ModelOptimisation
 2) If you cloned to get your own working directory, then set OPTCLIMTOP 
 3) Put $OPTCLIMTOP/OptClimVn2 and $OPTCLIMTOP/tools/optFunctions (and DFOLS and what ever else needed by your optimisation algorithm ) in your python search path.
 4) Add $OPTCLIMTOP/tools to your PATH.
