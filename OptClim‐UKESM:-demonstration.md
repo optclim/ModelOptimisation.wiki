@@ -111,7 +111,7 @@ ln03@ dm001> diff cylc_dir/app/um/rose-app.conf ../dm002/cylc_dir/app/um/rose-ap
 (db-168 did not use the above parameters in a proper science run - but the dummy model has them enabled to allow comparison of files in the de00?/cylc_dir/app/um/rose-app.conf files.)
 
 
-###  Outline of the base job
+###  Outline of the base suite
 This is held on puma2 where it is cloned for each run.  It comprises a standard UKESM suite (atmos only run) with amendments to allow testing quickly: the model is not executed; the named parameters are enabled
 
 #### rose-suite.config - defines variables for the suite
@@ -168,14 +168,12 @@ At present this entails setting up your own python environment so you can make a
 # Generating simulated observables
 An array job is created for each model instance, by the OptClim framework in config.py.
 It is released when the optclim_postrun task in the model suite is run, calling optclim_finished in that run's interface directory
-
 The json config file for the study specifies the name of a shell script that is called from this array job.
 
-The specified user script:
+## The user script:
  - sets its environment
  - calls (usually) a python script to generate the simulated observables, put in observables.json (unless otherwise specified in the config file)
-
-It is run in the model interface directory (such as ea001 ) 
+It is run by the software in the model interface directory (such as ea001 ) 
 
 Arguments are:
 - json config filepath for the study
@@ -187,7 +185,52 @@ Inputs:
 Outputs:
  - simulate observables in the file whose name was specified in the arguments (observables.json typically), in the interface directory.
 
-Once all such array jobs are run, then the runAlgorithm is executed, this from a further serial job which was also set up with the relevant dependencies by OptClim
+## Steps to take:
+In the study's JSON file set up each simulated observable with 
+ - target values 
+ - covariances - to be documented
+
+## Examples of the user-generated functions to generate simulated observations:
+### dummy calculation of simobs
+In the study JSON:
+```
+   "postProcess": {
+        "comment": "Options to control post processing. Details depend on your post processing script.",
+        "script": "$OPTCLIMTOP/UKESM/simobs_dummy.sh",
+```
+where simobs_dummy.sh takes the run parameters and copies into an observation.json results file, in a study set up for two parameters and correspondiong two simnobs.:
+```
+echo "------------------------------------------------------"
+echo in simobs_dummy.sh for crude initial test of UKESM-OptClim workflow
+echo workign directory is now:
+pwd
+# just rename the run's paramters to be simulated observables
+cp runParams.json observations.json
+sed -i -e "s/iau_nontrop_max_p/iau_nontrop_max_p_tst/" observations.json
+sed -i -e "s/diagcloud_qn_compregimelimit/diagcloud_qn_compregimelimit_tst/" observations.json
+```
+This was used in /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/ex3
+
+### realistic simobs calculation
+The demo.json in /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/898/on specifies the simobs script.
+A shell script sets the environment (to get for example a required Python environment) and then calls python as:
+```
+cat $OPT_ST_UKESM/post_process/simobs_wrapper_UKESM1_1.sh
+# run in serial queue unless we have changed:
+# $OPTCLIMTOP/archer2/postProcess.slurm
+
+# runs as a task int he array job under SLURM.
+
+# currently have this script to create the environment for OPTCLIM
+. /work/n02/shared/mjmn02/OptClim/setup_optclim2.sh 
+# this is run in the model's directory, and has symlink history to the data.
+echo "WD is $PWD"
+cmd="$OPT_ST_UKESM/post_process/comp_sim_obs_UKESM1_1.py --verbose --clean $@"
+echo calling:  $cmd
+result=$($cmd) # run the cmd
+echo $result
+```
+OPT_ST_UKESM is /work/n02/shared/mjmn02/OptClim/st2024
 
 # How OptClim starts a new model instance
 ```
@@ -251,7 +294,8 @@ Note the cylc server polls, with a quite slow cycle, so do not expect real-time 
 
 - On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
   -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
-  -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
+  -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns runAlgorithm 
+
 For example
 ```
 squeue -u mjmn02 -l
@@ -265,7 +309,7 @@ These batch jobs direct STDOUT and STDERR output to studydir/jobOutput/PP....  a
  
 
 
-# to stop a suite
+# How to stop a suite
 on archer2, kill jobs with "scancel"
 
 on puma2: see whats running 
