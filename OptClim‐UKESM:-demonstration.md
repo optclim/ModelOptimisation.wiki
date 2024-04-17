@@ -255,7 +255,7 @@ Assuming you have already installed the system - see page OptClim-USESM installi
 
 1. copy base suite to your ~/roses directory on PUMA2:
 ```
-cp -r ~mjmn02/fake-nrun .
+cp -r ~mjmn02/roses/fake-nrun .
 ```
 EDIT ARCHER2_USERNAME - replacing mjmn02.
 (if you changed the suite name in the copy, change it in the JSON below also)
