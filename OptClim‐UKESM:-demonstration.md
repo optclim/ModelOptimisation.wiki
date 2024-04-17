@@ -111,10 +111,10 @@ ln03@ dm001> diff cylc_dir/app/um/rose-app.conf ../dm002/cylc_dir/app/um/rose-ap
 (db-168 did not use the above parameters in a proper science run - but the dummy model has them enabled to allow comparison of files in the de00?/cylc_dir/app/um/rose-app.conf files.)
 
 
-##  Outline of the base job
+###  Outline of the base job
 This is held on puma2 where it is cloned for each run.  It comprises a standard UKESM suite (atmos only run) with amendments to allow testing quickly: the model is not executed; the named parameters are enabled
 
-### rose-suite.config - defines variables for the suite
+#### rose-suite.config - defines variables for the suite
 
 The definitions in the base job config file, added due to OptClim, are the following:
 '''
@@ -131,24 +131,24 @@ where
 | OPTCLIM_RUNDIR | run directory, the cloning script replaces the xxxx by the cloned suite name | 'xxxx' |
 | OPTCLIM_PARAM_EDIT | python utility,  explained further below |  "/work/n02/shared/mjmn02/sw/conda/opt_4/bin/modeloptimisation2-create" |
 
-### Cylc scheduling graph
+#### Cylc scheduling graph
 This is the sequence of tasks run from Cylc for each model:
 ```
 optclim_reuse => optclim_prerun => fakemodel => optclim_postrun 
 ```
 In practice its often a bit more messy than that as multiple jobs (cycles) within a model instance are accommodated, and some other setup jobs run related to ancils, recon is not mandatory. Once the demo model is running, cycl gscan, then with right click on one of the running model shows
 
-### optclim_reuse - runs on Archer2
+#### optclim_reuse - runs on Archer2
 ```
 copy bin files that comprise the prexisting executables
 run the script to amend parameters
 ```
-### optclim_prerun - runs on Archer2
+#### optclim_prerun - runs on Archer2
 ```
 copy bin files that comprise the prexisting executables
 run the script to amend parameters
 ```
-### optclim_postrun task - runs on Archer2 
+#### optclim_postrun task - runs on Archer2 
 ```
 Runs the script optclim_finished which releases the held array job for this run.
 Set up a "history" link to the location of the model output
@@ -164,34 +164,6 @@ At present this entails setting up your own python environment so you can make a
 1. adding to the study's JSON file: for each parameter, its range and default value (that typically used), and initial value for OptClim 
 2. amending the UKESM.py in $OPTCLIMTOP/OptClimVn2/UKESM.py - the OptClim2 code that manages parameter definitions, and also....
 3. amending ModelOptimisation2/UKESM.py (different file to the one just above! This is the new way to manage parameters used for UKESM).
-
-# Starting a run.
-
-- Setup suites as described above
-On archer2, in study's top directory with the json config:
-```
-runAlgorithm.py demo.json > trace.txt 2>&1 &
-```
-- Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
-- wait a few minutes before worrying then on ARCHER2:
-```
-squeue -u mjmn02 -l
-Thu Mar 28 15:58:30 2024
-             JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
-           6084151    serial    RE...   mjmn02  PENDING       0:00     20:00      1 (Dependency)
-     6084150_[1-5]    serial    PP..   mjmn02  PENDING       0:00     20:00      1 (JobHeldUser)
-```
-
-- On PUMA2,  "cylc scan" or "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc
-![image](https://github.com/optclim/ModelOptimisation/assets/12187463/22745067-cdc9-4379-b4d7-dcc5ac3a7ca7)
-
-- On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
-  -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
-  -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
-- to stop a study, on PUMA2 "cylc stop suitename"
- 
-Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
-
 
 ## Generating simulated observables
 An array job is created for each model instance, by the OptClim framework in config.py.
@@ -262,6 +234,34 @@ cp /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/demo/demo1.json .
 5. Start the suite
 runAlgorithm.py demo1.json 
 It takes a few minutes to load python libraries, run the optimiser, set up interface directories and in each the runParams.json file
+
+# Starting a run.
+
+- Setup suites as described above
+On archer2, in study's top directory with the json config:
+```
+runAlgorithm.py demo.json > trace.txt 2>&1 &
+```
+- Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
+- wait a few minutes before worrying then on ARCHER2:
+```
+squeue -u mjmn02 -l
+Thu Mar 28 15:58:30 2024
+             JOBID PARTITION     NAME     USER    STATE       TIME TIME_LIMI  NODES NODELIST(REASON)
+           6084151    serial    RE...   mjmn02  PENDING       0:00     20:00      1 (Dependency)
+     6084150_[1-5]    serial    PP..   mjmn02  PENDING       0:00     20:00      1 (JobHeldUser)
+```
+
+- On PUMA2,  "cylc scan" or "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc
+![image](https://github.com/optclim/ModelOptimisation/assets/12187463/22745067-cdc9-4379-b4d7-dcc5ac3a7ca7)
+
+- On Archer2, "squeue -u $USER -l" shows jobs in the queue. The first to be set up will be:
+  -- with prefix RE, the array of jobs corresponding to each run, held until it is released by the postrun script, using optclim_finished
+  -- with prefix PP the "postprocessing job" released on completion of the array, and this reruns the optimisation code.
+- to stop a study, on PUMA2 "cylc stop suitename"
+ 
+Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
+
 
 
 
