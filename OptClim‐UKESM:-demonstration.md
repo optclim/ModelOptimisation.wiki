@@ -308,17 +308,15 @@ Thu Mar 28 15:58:30 2024
 ```
 
 These batch jobs direct STDOUT and STDERR output to studydir/jobOutput/PP....  and studydir/jobOutput/RE....
- 
 
 
 # How to stop a suite
 on archer2, kill jobs with "scancel"
 
-on puma2: see whats running 
+on puma2: to see whats running, then kill a selected suite:
 ```
 cylc scan
-```
-Use gscan for a updated graphical presentation - you can kill jobs in that too.
-```
 cylc stop suitename
 ```
+Use gscan for a updated graphical presentation - you can kill jobs from that too.
+
