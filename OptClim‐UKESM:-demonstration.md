@@ -270,23 +270,25 @@ cyls graph fake-nrun
 ```
 cp /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/demo/demo1.json .
 ```
+and check the path to the postprocess dummy-simobs script is correct for you.
+Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
+
 4. setup your OptClim environment
 ```
-. setup_optclim
+. ~/setup_optclim.sh
 ```
 5. Start the suite
-runAlgorithm.py demo1.json 
-It takes a few minutes to load python libraries, run the optimiser, set up interface directories and in each the runParams.json file
 
-# Starting a run.
-
-- Setup suites as described above in your ~/roses directory.
-On archer2, in studies' top directory with the json config:
+On archer2, in studies' top directory that holds the json config:
 ```
 runAlgorithm.py demo.json > trace.txt 2>&1 &
 ```
-- Make the template's prefix for jobs (in the json) unique otherwise there can be confusion in the cylc runs.
-- wait a few minutes before worrying then on ARCHER2:
+It takes a few minutes to load python libraries, run the optimiser, set up interface directories and in each  write their runParams.json file.
+The redirection to trace.txt is optional and to see trace while its running
+```
+tail -f trace.txt
+```
+Wait a few minutes before worrying then on ARCHER2:
 
 - On PUMA2,  "cylc scan" or "cylc gscan & " shows all current suites; right click on one to see its progress with gcylc. 
 Note the cylc server polls, with a quite slow cycle, so do not expect real-time updates to the gui of a suite nor quick changes in the SLURM job queue.
