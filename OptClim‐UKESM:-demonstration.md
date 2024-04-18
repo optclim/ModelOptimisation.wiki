@@ -10,7 +10,7 @@ The input/setup files for OptClim comprise, in this test example:
 | ----- | ----- |
 | top studies' directory in Archer2 |/work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2/demo |
 | JSON to define the study | demo1.json |
-| base suite | defined in the json,"study": "referenceModelDirectory":"fake-nrun" --  on puma should be in your roses directory; ~roses/fake-nrun is this case |
+| base suite | defined in the json,"study": "referenceModelDirectory":"fake-nrun" --  on puma should be in your roses directory; ~/roses/fake-nrun is this case |
 
 Note the base suite, as well as each clone, is held on puma2 in ~mjmn02/roses
 
