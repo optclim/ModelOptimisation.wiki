@@ -200,6 +200,7 @@ So for example, in the PP...out file in a jobOutput directory of a study is
 where the pwd is /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2/898/on/on003
 ```
 A wrapper script around python is used to set the python environment.
+*NOTE: these simobs scripts are called with a present working directory of the interface directory so the path to data is to be coded relative to one of the symbolic links provided. The output is to go into that interface directory.*
 
 ## Steps to take to define simobs:
 In the study's JSON file set up each simulated observable with 
