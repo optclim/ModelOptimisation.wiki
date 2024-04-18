@@ -255,14 +255,14 @@ Assuming you have already installed the system - see page OptClim-USESM installi
 
 1. copy base suite to your ~/roses directory on PUMA2:
 ```
-cp -r ~mjmn02/roses/fake-nrun .
+cp -Lr ~mjmn02/roses/fake-nrun ~/roses # -L means copy sym links.
 ```
-EDIT ARCHER2_USERNAME - replacing mjmn02.
+EDIT ARCHER2_USERNAME in rose_suite.conf - replacing mjmn02.
 (if you changed the suite name in the copy, change it in the JSON below also)
 Here you can see what the suite looks like with
 ```
 rose suite-run -l   # registers (puts the suite in the  cylc directory) but does not run it
-cyls graph fake-nrun
+cylc graph fake-nrun
 ```
 2. On ARCHER2 create a directory from which to start the study, and cd into it.
 
