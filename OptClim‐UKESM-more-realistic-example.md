@@ -6,6 +6,9 @@ If you wish to replicate a study based on an existing base job, note the differe
 base suite: ~mjmn02/roses/base-db167.  This has the optclim tasks code included within its initial cycle, "R1".
 * NRUN with CRUNs, e.g. base suite obase-db898 which currently runs for 15 months, 1 month per SLURM job, so each instance uses 15 cycles on Cylc.
 This has the optclim_reuse and optclim_prerun tasks in the R1 initial cycle that runs in the NRUN. It has the optclim_postrun task defined a bit further down, in a new graph for a cycle that executes once after the end of the model's iterations.  OptClim does not "know" about the CRUNs, and is just told as usual when the model completes all its jobs. A study example is in/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/898
+The last few cycles can be seen here for a running instance, using gcylc (from cylc gscan, on Puma):
+![image](https://github.com/optclim/ModelOptimisation/assets/12187463/6bc0af06-0528-44a4-aa09-8d8a3d395374)
+(A note: housekeeping is probably not needed in the final cycle) 
 
 Below:
 1. How to replicate a run
