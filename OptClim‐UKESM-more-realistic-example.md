@@ -1,6 +1,7 @@
-# To replicate the more realistic run based on u-db8998
+# To replicate a study with u-db898
 This runs 15 months, one cylc cycle per month, one cycle per suite, so an NRUN and 14 CRUNs
-## on puma copy the base suite (copy a directory, and the named destination defines the new suite name)
+## on puma copy the base suite 
+copy a directory, and the named destination defines the new suite name
 ```
 cp -rl ~mjmn02/roses/obase-db898 . # if you rename it, then also amend the json as below on ARCHER2
 edit ARCHER2_USERNAME on line 8 of rose-suite.conf.
