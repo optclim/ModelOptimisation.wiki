@@ -1,9 +1,49 @@
-# To use a new suite
-see the existing base suites on PUMA, mjmn02
-## single job (an NRUN with out CRUN)
-example: base-db167.  This has the optclim tasks code included within it.
+# To replicate the more realistic run based on u-db8998
+This runs 15 months, one cylc cycle per month, one cycle per suite, so an NRUN and 14 CRUNs
+## on puma copy the base suite (copy a directory, and the named destination defines the new suite name)
+```
+cp -rl ~mjmn02/roses/obase-db898 . # if you rename it, then also amend the json as below on ARCHER2
+edit ARCHER2_USERNAME on line 8 of rose-suite.conf.
+To shorten the 15 months, edit EXPT_RUNLEN='P1Y3M0D'
+```
+Note, but **do not amend** in this in initial run: in rose-suite.conf:
+```
+...
+TASK_BUILD_UM=false
+...
+TASK_OPTCLIM=true
+OPT_SOURCE_SHARE='/work/n02/n02/mjmn02/cylc-run/st-db898/share/'
+OPTCLIM_RUNDIR='xxxx'
+OPTCLIM_PARAM_EDIT="/work/n02/shared/mjmn02/sw/conda/opt_4/bin/modeloptimisation2-create"
+```
+
+## on ARCHER2 
+```
+create a directory in which the study will be started, cd into it
+cp /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/898/UKESM_2.json  newfilejson
+
+edit the study name (directory for the study): line 6  "Name": "on" - can be longer than that, need not be the same as the prefix below, up to you!
+edit the prefix for the interface directory (line 8, "on"  so model interface directories are of form on001)
+check the maxfun you want - max number of model instances - an emergency stop for a study so it doesn't go for ever
+edit the parameter start values
+IF you renamed the base job then edit line with referenceModelDirectory:
+from
+ "study": {
+    "comment": "Parameters that specify the study. Used by framework and not by optimisation routines",
+    "referenceModelDirectory": "obase-db898",
+
+to replace obase-db8989 with the base suite name you had defined on puma.
+```
+# To use a new suite not already set up for OptCLim
+First compare and try running a similar existing base suites on PUMA
+## single job (an NRUN without CRUN)
+example: ~mjmn02/roses/base-db167.  This has the optclim tasks code included within its initial cycle, "R1".
 ## NRUN with CRUNs
 example: obase-db898 which currently runs for 15 months, 1 month per SLURM job, so each instance uses 15 cycles on Cylc.
+This has the optclim_reuse and optclim_prerun tasks in the R1 initial cycle that runs in the NRUN.
+It has the optclim_postrun task defined a bit further down, in a new grpah for a cycle that executes once after the end of the model's iterations.
+
+The effect is OptClim does not "know" about the CRUNs, and is just told as usual when the model completes all its jobs.
 ```
 /work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/898/UKESM_2.json
 using base job:
@@ -13,12 +53,18 @@ and running the study in ./on
 The suite.rc is more complex than the demo case as multiple cycles run.
 
 # steps to take
-See [demo example](https://github.com/optclim/ModelOptimisation/wiki/OptClim%E2%80%90UKESM:-demonstration) for the anatomy of the study
+See [demo example](https://github.com/optclim/ModelOptimisation/wiki/OptClim%E2%80%90UKESM:-demonstration) for the anatomy of the study.
+Steps are:
 1. Run a routine model without OptClim. (st-db898 for example below)
-2. COPy that suite on PUMA to make a new base suite: the one the optclim stuff is added into. (obase-db898)
-3. Add to the base uite's rose-suite.config the environment variables 
+2. Copy that suite on PUMA to make a new base suite: the one the optclim stuff is added into. (obase-db898)
+3. Add to the base suite's rose-suite.config the environment variables 
+
+Its recommended you compare a standard and an OptClim base model. 
+st-db898 is a routine model suite, a copy of u-db898.
+obase-db898 is a base suite for this model, with OptClim additions.
 ```
-diff st-db898/rose-suite.conf obase-db898/
+diff ~mjmn02/st-db898/rose-suite.conf ~mjmn02/obase-db898/
+
 81c81
 < TASK_BUILD_UM=true
 ---
@@ -29,6 +75,9 @@ diff st-db898/rose-suite.conf obase-db898/
 > OPTCLIM_RUNDIR='xxxx'
 > OPTCLIM_PARAM_EDIT="/work/n02/shared/mjmn02/sw/conda/opt_4/bin/modeloptimisation2-create"
 Noting that the BUILD is now false as we are reusing executables.
+
+
+Also compare the suite.rc
 
 ```
 4. Into suite.rc add these variables, for example.
