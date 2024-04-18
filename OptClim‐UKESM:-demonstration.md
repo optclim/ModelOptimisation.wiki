@@ -190,11 +190,16 @@ Arguments are:
 - json config filepath for the study
 - filename , usually observables.json (maybe superfluous to define this, but we do)
 
-Inputs:
- - In  the interface directory a symlink to the cylc suite's directory in which data derived by the model are held.  
-
 Outputs:
  - simulate observables in the file whose name was specified in the arguments (observables.json typically), in the interface directory.
+
+To access the model output data, code uses,in  the interface directory the optclim tasks have set up a symlink to the cylc suite's directory in which data derived by the model can be found.  This can be wither history, which links to the History_data directory in Cylc for that suite, or cylc-dir, the top directory. These are set up by optclim_prerun a d optclim_postrun tasks. 
+So for example, in the PP...out file in a jobOutput directory of a study is
+```
+/work/n02/shared/mjmn02/OptClim/st2024/post_process/simobs_wrapper_UKESM1_1.sh UKESM_2.json observations.json
+where the pwd is /work/n02/shared/mjmn02/OptClim/optclim2A/studies/UKESM_P2/898/on/on003
+```
+A wrapper script around python is used to set the python environment.
 
 ## Steps to take to define simobs:
 In the study's JSON file set up each simulated observable with 
@@ -215,7 +220,7 @@ echo "------------------------------------------------------"
 echo in simobs_dummy.sh for crude initial test of UKESM-OptClim workflow
 echo workign directory is now:
 pwd
-# just rename the run's paramters to be simulated observables
+# just rename the run's parameters to be simulated observables
 cp runParams.json observations.json
 sed -i -e "s/iau_nontrop_max_p/iau_nontrop_max_p_tst/" observations.json
 sed -i -e "s/diagcloud_qn_compregimelimit/diagcloud_qn_compregimelimit_tst/" observations.json
