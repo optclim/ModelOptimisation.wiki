@@ -276,11 +276,14 @@ cp -Lr ~mjmn02/roses/fake-nrun ~/roses # -L means copy sym links.
 ```
 EDIT ARCHER2_USERNAME in rose_suite.conf - replacing mjmn02.
 (if you changed the suite name in the copy, change it in the JSON below also)
-Here you can see what the suite looks like with
+If you wish to see what the suite looks like, in its first cycle, without running anything
 ```
-rose suite-run -l   # registers (puts the suite in the  cylc directory) but does not run it
+rose suite-run -l   # registers (puts the suite in the  cylc directory) but does not run it, due to the -l option.
 cylc graph fake-nrun
 ```
+Doing this register/graph is not necessary, but can help to diagnose errors.
+(Note a base suite will fail, if executed outside OptClim. It needs to be cloned then the clone is run inside OptClim - this being automated by OptClim)
+
 2. On ARCHER2 create a directory from which to start the study, and cd into it.
 
 3. Copy the JSON that defines the run:
