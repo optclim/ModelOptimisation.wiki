@@ -127,7 +127,7 @@ OPTCLIM_PARAM_EDIT="/work/n02/shared/mjmn02/sw/conda/opt_4/bin/modeloptimisation
 where
 | variable | purpose | value |
 | -------- | ------- | ----- |
-| OPT_SOURCE_SHARE | location of the preexisting executables | '/work/n02/n02/tetts/cylc-run/u-db167/share/' |
+| OPT_SOURCE_SHARE | location of the preexisting executables - on ARHCER2 | '/work/n02/n02/tetts/cylc-run/u-db167/share/'  |
 | OPTCLIM_RUNDIR | run directory, the cloning script replaces the xxxx by the cloned suite name | 'xxxx' |
 | OPTCLIM_PARAM_EDIT | python utility,  explained further below |  "/work/n02/shared/mjmn02/sw/conda/opt_4/bin/modeloptimisation2-create" |
 
@@ -140,12 +140,12 @@ In practice its often a bit more messy than that as multiple jobs (cycles) withi
 
 #### optclim_reuse - runs on Archer2
 ```
-copy bin files that comprise the prexisting executables
-run the script to amend parameters
+copy bin files that comprise the prexisting executable
+(IF the model is built with previous executables already in the base model, then remove this fromt he graph in the suite.rc of the base model)
 ```
 #### optclim_prerun - runs on Archer2
 ```
-copy bin files that comprise the prexisting executables
+create links from the CYLC suite
 run the script to amend parameters
 ```
 #### optclim_postrun task - runs on Archer2 
