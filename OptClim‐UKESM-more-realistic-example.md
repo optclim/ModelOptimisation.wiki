@@ -1,7 +1,20 @@
-# To replicate a study with u-db898
-This runs 15 months, one cylc cycle per month, one cycle per suite, so an NRUN and 14 CRUNs
+# Overview
+Its assumed the demonstration case has been run to see that OptClim works - see wiki page for this - and to gain some familiarity.
+
+If you wish to replicate a study based on an existing base job, note the differences between:
+* model runs comprise a single job (an NRUN without CRUN) e.g.
+base suite: ~mjmn02/roses/base-db167.  This has the optclim tasks code included within its initial cycle, "R1".
+* NRUN with CRUNs, e.g. base suite obase-db898 which currently runs for 15 months, 1 month per SLURM job, so each instance uses 15 cycles on Cylc.
+This has the optclim_reuse and optclim_prerun tasks in the R1 initial cycle that runs in the NRUN. It has the optclim_postrun task defined a bit further down, in a new graph for a cycle that executes once after the end of the model's iterations.  OptClim does not "know" about the CRUNs, and is just told as usual when the model completes all its jobs. A study example is in/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/898
+
+Below:
+1. How to replicate a run
+2. How to generate a new base suite 
+
+
+# To replicate a study  
 ## on puma copy the base suite 
-copy a directory, and the named destination defines the new suite name
+copy a directory, and the named destination defines the new suite name. For example:
 ```
 cp -rl ~mjmn02/roses/obase-db898 . # if you rename it, then also amend the json as below on ARCHER2
 edit ARCHER2_USERNAME on line 8 of rose-suite.conf.
@@ -36,28 +49,11 @@ from
 to replace obase-db8989 with the base suite name you had defined on puma.
 ```
 # To use a new suite not already set up for OptCLim
-First compare and try running a similar existing base suites on PUMA
-## single job (an NRUN without CRUN)
-example: ~mjmn02/roses/base-db167.  This has the optclim tasks code included within its initial cycle, "R1".
-## NRUN with CRUNs
-example: obase-db898 which currently runs for 15 months, 1 month per SLURM job, so each instance uses 15 cycles on Cylc.
-This has the optclim_reuse and optclim_prerun tasks in the R1 initial cycle that runs in the NRUN.
-It has the optclim_postrun task defined a bit further down, in a new grpah for a cycle that executes once after the end of the model's iterations.
-
-The effect is OptClim does not "know" about the CRUNs, and is just told as usual when the model completes all its jobs.
-```
-/work/n02/shared/mjmn02/OptClim/optclim3/studies/UKESM_P2/898/UKESM_2.json
-using base job:
-        "referenceModelDirectory": "obase-db898",
-and running the study in ./on
-```
-The suite.rc is more complex than the demo case as multiple cycles run.
-
-# steps to take
+To create a new base model first gain  familiarity by using one of the above,  determined by whether yours is an NRUN or a NRUN with CRUNs.
 See [demo example](https://github.com/optclim/ModelOptimisation/wiki/OptClim%E2%80%90UKESM:-demonstration) for the anatomy of the study.
 Steps are:
 1. Run a routine model without OptClim. (st-db898 for example below)
-2. Copy that suite on PUMA to make a new base suite: the one the optclim stuff is added into. (obase-db898)
+2. Copy that suite on PUMA to make a new base suite: the one with optclim additions (obase-db898)
 3. Add to the base suite's rose-suite.config the environment variables 
 
 Its recommended you compare a standard and an OptClim base model. 
@@ -139,7 +135,11 @@ rose suite-run -l
 cylc graph your-suite-name
 ```
 
-Once it is set up, and the json file exists then run the study as described elsewhere with runAlgorithm.py
+Note this will only show the initial cycle - dotn expect to see a final cycle with optclim_postrun in a CRUN case.
+
+Once it is set up, and the json file exists (again, bse yours on an existing one where possible - this is not fully documented here)  then run the study as described elsewhere with runAlgorithm.py
+
+Again, refer tot he explanations on the demonstration wiki page.
 
 When the model has run to completion, as with one based on obase-db898 you will see log files in the cylc directory such as:
 ```
