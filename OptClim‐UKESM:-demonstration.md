@@ -17,7 +17,7 @@ Note the base suite, as well as each clone, is held on puma2 in ~mjmn02/roses
 The directories and files created by OptClim are
 | role | location | notes |
 | ---- | -------- | ----- |
-| directory for the study | ./dummy | | 
+| directory for the study | ./dummy | This comes from the Study Name (Name) in the json config file  | 
 | interface directory to connect each model run to OptClim | dn001,2... | includes links to the corresponding Cylc output data |
 | file to hold a new clones' parameter values | dn00?/runParams.json | Generated from code called by the optimiser, in UKESM.py. These are read when the cloned suite starts so the modifications can be made to the rose suite config files.|
 | simobs for each run | dn00?/observations.json | The user provides code to generate this file for each run, from the model-generated data |
