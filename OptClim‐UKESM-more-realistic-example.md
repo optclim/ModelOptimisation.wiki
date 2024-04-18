@@ -153,3 +153,9 @@ drwxr-sr-x 3 mjmn02 n02 4.0K Apr 17 14:58 20111130T2359Z
 ```
 The first three are the final cycles of the model, the 4th and last of these is the final task that runs optclim_postrun.
 
+
+# Adding parameters for use by OptClim
+At present this entails setting up your own python environment so you can make amendments for the parameters you are using by:
+1. adding to the study's JSON file: for each parameter, its range and default value (that typically used), and initial value for OptClim 
+2. amending the UKESM.py in $OPTCLIMTOP/OptClimVn2/UKESM.py - the OptClim2 code that manages parameter definitions, and also....
+3. amending ModelOptimisation2/UKESM.py (different file to the one just above! This is the new way to manage parameters used for UKESM).
